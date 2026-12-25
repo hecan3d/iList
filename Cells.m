@@ -1,6 +1,7 @@
 #import "Cells.h"
 #import "Theme.h"
 #import "Artwork.h"
+#import "Localization.h"
 
 @interface ILTrackCell ()
 @property (nonatomic, strong) UIImageView *artView;
@@ -21,7 +22,7 @@
         _artView = [[UIImageView alloc] init];
         _artView.contentMode = UIViewContentModeScaleAspectFill;
         _artView.clipsToBounds = YES;
-        _artView.backgroundColor = [UIColor colorWithWhite:0.9 alpha:1];
+        _artView.backgroundColor = [ILTheme placeholderBackgroundColor];
         [self.contentView addSubview:_artView];
         _titleLabel = [[UILabel alloc] init];
         _titleLabel.font = [ILTheme titleFont];
@@ -125,7 +126,7 @@
         _coverView.contentMode = UIViewContentModeScaleAspectFill;
         _coverView.clipsToBounds = YES;
         _coverView.layer.cornerRadius = 4;
-        _coverView.backgroundColor = [UIColor colorWithWhite:0.9 alpha:1];
+        _coverView.backgroundColor = [ILTheme placeholderBackgroundColor];
         [self.contentView addSubview:_coverView];
         _titleLabel = [[UILabel alloc] init];
         _titleLabel.font = [ILTheme semiboldFont:17];
@@ -154,11 +155,11 @@
     self.titleLabel.textColor = [ILTheme textColor];
     self.titleLabel.text = playlist.title;
     if (playlist.trackCount > 0) {
-        self.subtitleLabel.text = [NSString stringWithFormat:@"Плейлист • %ld %@", (long)playlist.trackCount, [self songsWord:playlist.trackCount]];
+        self.subtitleLabel.text = [NSString stringWithFormat:ILTR(@"Плейлист • %ld %@"), (long)playlist.trackCount, [self songsWord:playlist.trackCount]];
     } else if (playlist.author.length) {
-        self.subtitleLabel.text = [NSString stringWithFormat:@"Плейлист • %@", playlist.author];
+        self.subtitleLabel.text = [NSString stringWithFormat:ILTR(@"Плейлист • %@"), playlist.author];
     } else {
-        self.subtitleLabel.text = @"Плейлист";
+        self.subtitleLabel.text = ILTR(@"Плейлист");
     }
     NSString *urlStr = playlist.coverURLString ?: @"";
     self.currentURLString = urlStr;
@@ -175,10 +176,7 @@
 }
 
 - (NSString *)songsWord:(NSInteger)n {
-    NSInteger m10 = n % 10, m100 = n % 100;
-    if (m10 == 1 && m100 != 11) return @"песня";
-    if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return @"песни";
-    return @"песен";
+    return ILPluralSongs(n);
 }
 
 @end

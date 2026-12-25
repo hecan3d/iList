@@ -8,6 +8,7 @@
 #import "TrackMenu.h"
 #import "PlaylistViewController.h"
 #import "ArtistViewController.h"
+#import "Localization.h"
 
 @interface ArtistViewController ()
 @property (nonatomic, copy) NSString *browseId;
@@ -74,7 +75,7 @@
     self.photoView.contentMode = UIViewContentModeScaleAspectFill;
     self.photoView.clipsToBounds = YES;
     self.photoView.layer.cornerRadius = 60;
-    self.photoView.backgroundColor = [UIColor colorWithWhite:0.9 alpha:1];
+    self.photoView.backgroundColor = [ILTheme placeholderBackgroundColor];
     [self.headerView addSubview:self.photoView];
     self.nameLabel = [[UILabel alloc] init];
     self.nameLabel.font = [ILTheme boldFont:24];
@@ -88,8 +89,8 @@
     self.descLabel.textAlignment = NSTextAlignmentCenter;
     self.descLabel.numberOfLines = 5;
     [self.headerView addSubview:self.descLabel];
-    self.playButton = [self makePill:@"Слушать" icon:@"play" action:@selector(onPlayAll)];
-    self.shuffleButton = [self makePill:@"Перемешать" icon:@"shuffle" action:@selector(onShuffleAll)];
+    self.playButton = [self makePill:ILTR(@"Слушать") icon:@"play" action:@selector(onPlayAll)];
+    self.shuffleButton = [self makePill:ILTR(@"Перемешать") icon:@"shuffle" action:@selector(onShuffleAll)];
     [self.headerView addSubview:self.playButton];
     [self.headerView addSubview:self.shuffleButton];
     self.tableView.tableHeaderView = self.headerView;
@@ -140,10 +141,10 @@
     self.tableView.backgroundView = self.bgView;
     if (self.loading) {
         [self.bgSpinner startAnimating];
-        self.bgLabel.text = @"Загрузка…";
+        self.bgLabel.text = ILTR(@"Загрузка…");
     } else {
         [self.bgSpinner stopAnimating];
-        self.bgLabel.text = self.errorText.length ? [NSString stringWithFormat:@"%@\nПотяните вниз, чтобы повторить.", self.errorText] : @"Нет данных";
+        self.bgLabel.text = self.errorText.length ? [NSString stringWithFormat:ILTR(@"%@\nПотяните вниз, чтобы повторить."), self.errorText] : ILTR(@"Нет данных");
     }
 }
 
@@ -227,7 +228,7 @@
         s.loading = NO;
         [s.refresh endRefreshing];
         if (error && !page) {
-            if (!s.page.topTracks.count && !s.page.shelves.count) s.errorText = error.localizedDescription ?: @"Ошибка сети";
+            if (!s.page.topTracks.count && !s.page.shelves.count) s.errorText = error.localizedDescription ?: ILTR(@"Ошибка сети");
         } else if (page) {
             if (page.desc.length == 0) page.desc = s.page.desc;
             if (page.thumbURL.length == 0) page.thumbURL = s.initialThumb;
@@ -268,7 +269,7 @@
 
 - (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
     BOOL tracksSection = self.page.topTracks.count > 0;
-    if (tracksSection && section == 0) return @"Популярные треки";
+    if (tracksSection && section == 0) return ILTR(@"Популярные треки");
     NSInteger idx = section - (tracksSection ? 1 : 0);
     if (idx >= 0 && idx < (NSInteger)self.page.shelves.count) return self.page.shelves[idx].title;
     return nil;

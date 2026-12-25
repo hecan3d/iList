@@ -3,18 +3,19 @@
 #import "Cells.h"
 #import "Player.h"
 #import "TrackMenu.h"
+#import "Localization.h"
 
 @implementation QueueViewController
 
 - (void)viewDidLoad {
     [super viewDidLoad];
-    self.title = @"Очередь";
+    self.title = ILTR(@"Очередь");
     self.tableView.backgroundColor = [ILTheme background];
     self.tableView.separatorColor = [ILTheme separatorColor];
     self.tableView.separatorInset = UIEdgeInsetsMake(0, 76, 0, 0);
     self.tableView.rowHeight = 64;
     [self.tableView registerClass:[ILTrackCell class] forCellReuseIdentifier:@"TrackCell"];
-    self.navigationItem.leftBarButtonItem = [[UIBarButtonItem alloc] initWithTitle:@"Готово" style:UIBarButtonItemStylePlain target:self action:@selector(onClose)];
+    self.navigationItem.leftBarButtonItem = [[UIBarButtonItem alloc] initWithTitle:ILTR(@"Готово") style:UIBarButtonItemStylePlain target:self action:@selector(onClose)];
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(onStateChanged) name:ILPlayerStateChangedNotification object:nil];
 }
 
@@ -66,7 +67,7 @@
 - (UISwipeActionsConfiguration *)tableView:(UITableView *)tableView trailingSwipeActionsConfigurationForRowAtIndexPath:(NSIndexPath *)indexPath {
     if (@available(iOS 11.0, *)) {
         if (indexPath.row == [ILPlayer shared].currentIndex) return nil;
-        UIContextualAction *del = [UIContextualAction contextualActionWithStyle:UIContextualActionStyleDestructive title:@"Убрать" handler:^(UIContextualAction *action, UIView *sourceView, void (^completionHandler)(BOOL)) {
+        UIContextualAction *del = [UIContextualAction contextualActionWithStyle:UIContextualActionStyleDestructive title:ILTR(@"Убрать") handler:^(UIContextualAction *action, UIView *sourceView, void (^completionHandler)(BOOL)) {
             [[ILPlayer shared] removeQueueAtIndex:indexPath.row];
             [self.tableView reloadData];
             completionHandler(YES);

@@ -8,6 +8,7 @@
 #import "LibraryViewController.h"
 #import "AccountViewController.h"
 #import "NowPlayingViewController.h"
+#import "Localization.h"
 
 @interface ILTabBarController : UITabBarController
 @property (nonatomic, strong) ILMiniPlayerView *miniPlayer;
@@ -17,7 +18,7 @@
 
 - (void)viewDidLoad {
     [super viewDidLoad];
-    self.view.backgroundColor = [UIColor whiteColor];
+    self.view.backgroundColor = [ILTheme background];
 
     HomeViewController *home = [[HomeViewController alloc] initWithStyle:UITableViewStylePlain];
     SearchViewController *search = [[SearchViewController alloc] initWithStyle:UITableViewStylePlain];
@@ -32,10 +33,10 @@
         n.navigationBar.prefersLargeTitles = YES;
         n.tabBarItem.imageInsets = UIEdgeInsetsMake(2, 0, -2, 0);
     }
-    n0.tabBarItem = [[UITabBarItem alloc] initWithTitle:@"Главная" image:[ILTheme icon:@"home" size:26] selectedImage:[ILTheme icon:@"homeFill" size:26]];
-    n1.tabBarItem = [[UITabBarItem alloc] initWithTitle:@"Поиск" image:[ILTheme icon:@"search" size:26] selectedImage:[ILTheme icon:@"searchFill" size:26]];
-    n2.tabBarItem = [[UITabBarItem alloc] initWithTitle:@"Медиатека" image:[ILTheme icon:@"library" size:26] selectedImage:[ILTheme icon:@"libraryFill" size:26]];
-    n3.tabBarItem = [[UITabBarItem alloc] initWithTitle:@"Аккаунт" image:[ILTheme icon:@"account" size:26] selectedImage:[ILTheme icon:@"accountFill" size:26]];
+    n0.tabBarItem = [[UITabBarItem alloc] initWithTitle:ILTR(@"Главная") image:[ILTheme icon:@"home" size:26] selectedImage:[ILTheme icon:@"homeFill" size:26]];
+    n1.tabBarItem = [[UITabBarItem alloc] initWithTitle:ILTR(@"Поиск") image:[ILTheme icon:@"search" size:26] selectedImage:[ILTheme icon:@"searchFill" size:26]];
+    n2.tabBarItem = [[UITabBarItem alloc] initWithTitle:ILTR(@"Медиатека") image:[ILTheme icon:@"library" size:26] selectedImage:[ILTheme icon:@"libraryFill" size:26]];
+    n3.tabBarItem = [[UITabBarItem alloc] initWithTitle:ILTR(@"Аккаунт") image:[ILTheme icon:@"account" size:26] selectedImage:[ILTheme icon:@"accountFill" size:26]];
     self.viewControllers = @[n0, n1, n2, n3];
 
     self.miniPlayer = [[ILMiniPlayerView alloc] initWithFrame:CGRectZero];
@@ -70,28 +71,7 @@
 @implementation ILAppDelegate
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
-    [[UINavigationBar appearance] setBarTintColor:[UIColor whiteColor]];
-    [[UINavigationBar appearance] setBackgroundColor:[UIColor whiteColor]];
-    [[UINavigationBar appearance] setTintColor:[ILTheme accentColor]];
-    [[UINavigationBar appearance] setTranslucent:NO];
-    [[UINavigationBar appearance] setShadowImage:[UIImage new]];
-    [[UINavigationBar appearance] setBackgroundImage:[UIImage new] forBarMetrics:UIBarMetricsDefault];
-    [[UINavigationBar appearance] setTitleTextAttributes:@{
-        NSForegroundColorAttributeName: [UIColor blackColor],
-        NSFontAttributeName: [ILTheme semiboldFont:17]
-    }];
-    if (@available(iOS 11.0, *)) {
-        [[UINavigationBar appearance] setLargeTitleTextAttributes:@{
-            NSForegroundColorAttributeName: [UIColor blackColor],
-            NSFontAttributeName: [UIFont systemFontOfSize:34 weight:UIFontWeightBold]
-        }];
-    }
-    [[UITabBar appearance] setTintColor:[ILTheme accentColor]];
-    if (@available(iOS 10.0, *)) {
-        [[UITabBar appearance] setUnselectedItemTintColor:[UIColor colorWithWhite:0.56 alpha:1.0]];
-    }
-    [[UITabBar appearance] setTranslucent:YES];
-    [[UITabBar appearance] setBarTintColor:[UIColor whiteColor]];
+    [ILTheme applyAppearance];
 
     [[ILPlayer shared] setupAudioSession];
     [[ILPlayer shared] restorePlaybackState];
@@ -100,10 +80,20 @@
     }
 
     self.window = [[UIWindow alloc] initWithFrame:[UIScreen mainScreen].bounds];
-    self.window.backgroundColor = [UIColor whiteColor];
+    self.window.backgroundColor = [ILTheme background];
     self.window.rootViewController = [ILTabBarController new];
     [self.window makeKeyAndVisible];
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(onAppearanceChanged) name:ILLanguageChangedNotification object:nil];
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(onAppearanceChanged) name:ILThemeChangedNotification object:nil];
     return YES;
+}
+
+- (void)onAppearanceChanged {
+    [ILTheme applyAppearance];
+    UIWindow *w = self.window;
+    ILTabBarController *tab = [ILTabBarController new];
+    w.rootViewController = tab;
+    [UIView transitionWithView:w duration:0.25 options:UIViewAnimationOptionTransitionCrossDissolve animations:^{} completion:nil];
 }
 
 @end

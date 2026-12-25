@@ -4,6 +4,8 @@
 #import "Player.h"
 #import "InnerTube.h"
 #import "QueueViewController.h"
+#import "LyricsViewController.h"
+#import "Localization.h"
 
 @interface UISlider (ILTracking)
 - (BOOL)beginTracking:(NSSet<UITouch *> *)touch withEvent:(UIEvent *)event;
@@ -55,6 +57,7 @@
 @property (nonatomic, strong) UIButton *shuffleButton;
 @property (nonatomic, strong) UIButton *repeatButton;
 @property (nonatomic, strong) UIButton *timerButton;
+@property (nonatomic, strong) UIButton *lyricsButton;
 @property (nonatomic, strong) UIButton *queueButton;
 @property (nonatomic, strong) UIActivityIndicatorView *spinner;
 @property (nonatomic, copy) NSString *artworkVideoId;
@@ -65,10 +68,10 @@
 
 - (void)viewDidLoad {
     [super viewDidLoad];
-    self.view.backgroundColor = [UIColor whiteColor];
+    self.view.backgroundColor = [ILTheme background];
 
     self.closeButton = [UIButton buttonWithType:UIButtonTypeSystem];
-    self.closeButton.tintColor = [UIColor blackColor];
+    self.closeButton.tintColor = [ILTheme textColor];
     [self.closeButton setImage:[ILTheme icon:@"chevronDown" size:22] forState:UIControlStateNormal];
     [self.closeButton addTarget:self action:@selector(onClose) forControlEvents:UIControlEventTouchUpInside];
     [self.view addSubview:self.closeButton];
@@ -80,7 +83,7 @@
     [self.view addSubview:self.heartButton];
 
     self.topTitle = [[UILabel alloc] init];
-    self.topTitle.text = @"Сейчас играет";
+    self.topTitle.text = ILTR(@"Сейчас играет");
     self.topTitle.font = [ILTheme semiboldFont:13];
     self.topTitle.textColor = [ILTheme secondaryText];
     self.topTitle.textAlignment = NSTextAlignmentCenter;
@@ -90,12 +93,12 @@
     self.artworkView.contentMode = UIViewContentModeScaleAspectFill;
     self.artworkView.clipsToBounds = YES;
     self.artworkView.layer.cornerRadius = 12;
-    self.artworkView.backgroundColor = [UIColor colorWithWhite:0.92 alpha:1];
+    self.artworkView.backgroundColor = [ILTheme placeholderBackgroundColor];
     [self.view addSubview:self.artworkView];
 
     self.titleLabel = [[UILabel alloc] init];
     self.titleLabel.font = [ILTheme boldFont:22];
-    self.titleLabel.textColor = [UIColor blackColor];
+    self.titleLabel.textColor = [ILTheme textColor];
     self.titleLabel.textAlignment = NSTextAlignmentCenter;
     self.titleLabel.numberOfLines = 2;
     self.titleLabel.lineBreakMode = NSLineBreakByTruncatingTail;
@@ -111,7 +114,7 @@
 
     self.slider = [[ILSlider alloc] init];
     self.slider.minimumTrackTintColor = [ILTheme accentColor];
-    self.slider.maximumTrackTintColor = [UIColor colorWithRed:0.82 green:0.82 blue:0.84 alpha:1];
+    self.slider.maximumTrackTintColor = [ILTheme sliderTrackColor];
     self.slider.minimumValue = 0;
     self.slider.maximumValue = 1;
     self.slider.continuous = YES;
@@ -154,6 +157,7 @@
     self.shuffleButton = [self makeExtraButton:@"shuffle" action:@selector(onShuffle)];
     self.repeatButton = [self makeExtraButton:@"repeat" action:@selector(onRepeat)];
     self.timerButton = [self makeExtraButton:@"timer" action:@selector(onTimer)];
+    self.lyricsButton = [self makeExtraButton:@"lyrics" action:@selector(onLyrics)];
     self.queueButton = [self makeExtraButton:@"queue" action:@selector(onQueue)];
 
     self.spinner = [[UIActivityIndicatorView alloc] initWithActivityIndicatorStyle:UIActivityIndicatorViewStyleGray];
@@ -200,10 +204,10 @@
     // нижний ряд доп. кнопок
     CGFloat rowH = 44.0;
     CGFloat rowY = H - 46.0 - rowH;
-    CGFloat bw = 52.0, gap = 16.0;
-    CGFloat totalW = bw * 4 + gap * 3;
+    CGFloat bw = 46.0, gap = 12.0;
+    NSArray<UIButton *> *extra = @[self.shuffleButton, self.repeatButton, self.timerButton, self.lyricsButton, self.queueButton];
+    CGFloat totalW = bw * (CGFloat)extra.count + gap * (CGFloat)(extra.count - 1);
     CGFloat startX = (W - totalW) / 2.0;
-    NSArray<UIButton *> *extra = @[self.shuffleButton, self.repeatButton, self.timerButton, self.queueButton];
     for (NSInteger i = 0; i < (NSInteger)extra.count; i++) {
         extra[i].frame = CGRectMake(startX + i * (bw + gap), rowY, bw, rowH);
     }
@@ -253,10 +257,10 @@
     ILTrack *t = [ILPlayer shared].currentTrack;
     if (!t) return;
     if (![[ILInnerTube shared] isLoggedIn]) {
-        UIAlertController *a = [UIAlertController alertControllerWithTitle:@"Войдите в аккаунт"
-                                                                  message:@"Лайки сохраняются в «Мне нравится» YouTube Music — войдите во вкладке «Аккаунт»."
+        UIAlertController *a = [UIAlertController alertControllerWithTitle:ILTR(@"Войдите в аккаунт")
+                                                                  message:ILTR(@"Лайки сохраняются в «Мне нравится» YouTube Music — войдите во вкладке «Аккаунт».")
                                                            preferredStyle:UIAlertControllerStyleAlert];
-        [a addAction:[UIAlertAction actionWithTitle:@"Ок" style:UIAlertActionStyleDefault handler:nil]];
+        [a addAction:[UIAlertAction actionWithTitle:ILTR(@"Ок") style:UIAlertActionStyleDefault handler:nil]];
         [self presentViewController:a animated:YES completion:nil];
         return;
     }
@@ -269,10 +273,10 @@
         s.heartButton.enabled = YES;
         [s refreshHeartIcon];
         if (error) {
-            UIAlertController *a = [UIAlertController alertControllerWithTitle:@"Не удалось поставить лайк"
+            UIAlertController *a = [UIAlertController alertControllerWithTitle:ILTR(@"Не удалось поставить лайк")
                                                                       message:error.localizedDescription
                                                                preferredStyle:UIAlertControllerStyleAlert];
-            [a addAction:[UIAlertAction actionWithTitle:@"Ок" style:UIAlertActionStyleDefault handler:nil]];
+            [a addAction:[UIAlertAction actionWithTitle:ILTR(@"Ок") style:UIAlertActionStyleDefault handler:nil]];
             [s presentViewController:a animated:YES completion:nil];
         }
     }];
@@ -283,28 +287,38 @@
 - (void)onShuffle { [[ILPlayer shared] toggleShuffle]; }
 - (void)onRepeat { [[ILPlayer shared] cycleRepeatMode]; }
 
+- (void)onLyrics {
+    ILTrack *t = [[ILPlayer shared] currentTrack];
+    if (!t) return;
+    LyricsViewController *vc = [[LyricsViewController alloc] initWithTrack:t];
+    UINavigationController *nav = [[UINavigationController alloc] initWithRootViewController:vc];
+    nav.navigationBar.prefersLargeTitles = NO;
+    nav.modalPresentationStyle = UIModalPresentationFullScreen;
+    [self presentViewController:nav animated:YES completion:nil];
+}
+
 - (void)onTimer {
     ILPlayer *p = [ILPlayer shared];
     NSTimeInterval remain = p.sleepTimerRemaining;
     NSString *title = nil;
     if (remain > 0.5) {
         NSInteger mins = (NSInteger)ceil(remain / 60.0);
-        title = [NSString stringWithFormat:@"Таймер сна: осталось ~%ld мин", (long)mins];
+        title = [NSString stringWithFormat:ILTR(@"Таймер сна: осталось ~%ld мин"), (long)mins];
     } else {
-        title = @"Таймер сна";
+        title = ILTR(@"Таймер сна");
     }
     UIAlertController *a = [UIAlertController alertControllerWithTitle:title message:nil preferredStyle:UIAlertControllerStyleActionSheet];
     if (remain > 0.5) {
-        [a addAction:[UIAlertAction actionWithTitle:@"Выключить таймер" style:UIAlertActionStyleDestructive handler:^(UIAlertAction *act) {
+        [a addAction:[UIAlertAction actionWithTitle:ILTR(@"Выключить таймер") style:UIAlertActionStyleDestructive handler:^(UIAlertAction *act) {
             [[ILPlayer shared] setSleepTimerMinutes:0];
         }]];
     }
     for (NSNumber *m in @[@5, @15, @30, @60]) {
-        [a addAction:[UIAlertAction actionWithTitle:[NSString stringWithFormat:@"Через %ld мин", (long)m.integerValue] style:UIAlertActionStyleDefault handler:^(UIAlertAction *act) {
+        [a addAction:[UIAlertAction actionWithTitle:[NSString stringWithFormat:ILTR(@"Через %ld мин"), (long)m.integerValue] style:UIAlertActionStyleDefault handler:^(UIAlertAction *act) {
             [[ILPlayer shared] setSleepTimerMinutes:m.integerValue];
         }]];
     }
-    [a addAction:[UIAlertAction actionWithTitle:@"Отмена" style:UIAlertActionStyleCancel handler:nil]];
+    [a addAction:[UIAlertAction actionWithTitle:ILTR(@"Отмена") style:UIAlertActionStyleCancel handler:nil]];
     [self presentViewController:a animated:YES completion:nil];
 }
 

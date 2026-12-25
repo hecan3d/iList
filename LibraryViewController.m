@@ -9,6 +9,7 @@
 #import "StatisticsViewController.h"
 #import "Stats.h"
 #import "TrackMenu.h"
+#import "Localization.h"
 
 @interface ILMenuRowCell : UITableViewCell
 @property (nonatomic, strong) UIImageView *iconView;
@@ -37,7 +38,7 @@
         [self.contentView addSubview:_subtitleLabel];
         _chevronView = [[UIImageView alloc] init];
         _chevronView.image = [ILTheme icon:@"chevronRight" size:14];
-        _chevronView.tintColor = [UIColor colorWithWhite:0.72 alpha:1];
+        _chevronView.tintColor = [ILTheme secondaryText];
         _chevronView.contentMode = UIViewContentModeScaleAspectFit;
         [self.contentView addSubview:_chevronView];
     }
@@ -83,7 +84,7 @@
 
 - (void)viewDidLoad {
     [super viewDidLoad];
-    self.title = @"Медиатека";
+    self.title = ILTR(@"Медиатека");
     self.navigationItem.largeTitleDisplayMode = UINavigationItemLargeTitleDisplayModeAlways;
     self.tableView.backgroundColor = [ILTheme groupedBackground];
     self.tableView.separatorColor = [ILTheme separatorColor];
@@ -106,9 +107,9 @@
 - (void)updateCacheSubtitle {
     NSInteger n = (NSInteger)[[ILPlayer shared] cachedTracks].count;
     unsigned long long size = [[ILPlayer shared] cacheSize];
-    if (n == 0) self.cacheSubtitle = @"пусто";
+    if (n == 0) self.cacheSubtitle = ILTR(@"пусто");
     else self.cacheSubtitle = [NSString stringWithFormat:@"%ld %@ · %@", (long)n,
-                               n == 1 ? @"трек" : (n < 5 ? @"трека" : @"треков"), [ILTheme formatBytes:size]];
+                               n == 1 ? ILTR(@"трек") : (n < 5 ? ILTR(@"трека") : ILTR(@"треков")), [ILTheme formatBytes:size]];
     [self.tableView reloadSections:[NSIndexSet indexSetWithIndex:0] withRowAnimation:UITableViewRowAnimationNone];
 }
 
@@ -164,7 +165,7 @@
         s.loading = NO;
         [s.refresh endRefreshing];
         if (error) {
-            if (s.playlists.count == 0) s.errorText = error.localizedDescription ?: @"Ошибка сети";
+            if (s.playlists.count == 0) s.errorText = error.localizedDescription ?: ILTR(@"Ошибка сети");
         } else {
             s.playlists = playlists ?: @[];
             s.errorText = nil;
@@ -184,17 +185,17 @@
 }
 
 - (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
-    return section == 0 ? @"Библиотека" : @"Плейлисты";
+    return section == 0 ? ILTR(@"Библиотека") : ILTR(@"Плейлисты");
 }
 
 - (NSString *)tableView:(UITableView *)tableView titleForFooterInSection:(NSInteger)section {
     if (section == 0) return nil;
     ILInnerTube *it = [ILInnerTube shared];
-    if (!it.isLoggedIn) return @"Войдите в аккаунт Google, чтобы видеть свои плейлисты и «Мне нравится».";
-    if (self.loading && self.playlists.count == 0) return @"Загрузка плейлистов…";
-    if (self.errorText.length && self.playlists.count == 0) return [NSString stringWithFormat:@"%@ Потяните вниз, чтобы повторить.", self.errorText];
-    if (self.playlists.count == 0) return @"Плейлистов пока нет — создайте их в YouTube Music.";
-    return it.accountName.length ? [NSString stringWithFormat:@"Аккаунт: %@", it.accountName] : nil;
+    if (!it.isLoggedIn) return ILTR(@"Войдите в аккаунт Google, чтобы видеть свои плейлисты и «Мне нравится».");
+    if (self.loading && self.playlists.count == 0) return ILTR(@"Загрузка плейлистов…");
+    if (self.errorText.length && self.playlists.count == 0) return [NSString stringWithFormat:ILTR(@"%@ Потяните вниз, чтобы повторить."), self.errorText];
+    if (self.playlists.count == 0) return ILTR(@"Плейлистов пока нет — создайте их в YouTube Music.");
+    return it.accountName.length ? [NSString stringWithFormat:ILTR(@"Аккаунт: %@"), it.accountName] : nil;
 }
 
 - (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath {
@@ -211,16 +212,16 @@
     if (indexPath.section == 0) {
         ILMenuRowCell *cell = [tableView dequeueReusableCellWithIdentifier:@"MenuCell" forIndexPath:indexPath];
         if (indexPath.row == 0) {
-            [cell configureWithIcon:@"download" title:@"Кэш и загрузки" subtitle:self.cacheSubtitle ?: @"пусто"];
+            [cell configureWithIcon:@"download" title:ILTR(@"Кэш и загрузки") subtitle:self.cacheSubtitle ?: ILTR(@"пусто")];
         } else if (indexPath.row == 1) {
             NSInteger n = (NSInteger)[[ILStats shared] historyTracks].count;
-            NSString *sub = n == 0 ? @"пусто" : [NSString stringWithFormat:@"%ld %@", (long)n, n == 1 ? @"трек" : (n < 5 ? @"трека" : @"треков")];
-            [cell configureWithIcon:@"history" title:@"Недавно прослушанное" subtitle:sub];
+            NSString *sub = n == 0 ? ILTR(@"пусто") : [NSString stringWithFormat:@"%ld %@", (long)n, n == 1 ? ILTR(@"трек") : (n < 5 ? ILTR(@"трека") : ILTR(@"треков"))];
+            [cell configureWithIcon:@"history" title:ILTR(@"Недавно прослушанное") subtitle:sub];
         } else {
             ILStats *st = [ILStats shared];
             NSInteger plays = [st totalPlays];
-            NSString *sub = plays == 0 ? @"пока нет данных" : [NSString stringWithFormat:@"%ld прослушиваний · %ld треков", (long)plays, (long)[st uniqueTracksCount]];
-            [cell configureWithIcon:@"stats" title:@"Статистика" subtitle:sub];
+            NSString *sub = plays == 0 ? ILTR(@"пока нет данных") : [NSString stringWithFormat:ILTR(@"%ld прослушиваний · %ld треков"), (long)plays, (long)[st uniqueTracksCount]];
+            [cell configureWithIcon:@"stats" title:ILTR(@"Статистика") subtitle:sub];
         }
         return cell;
     }
@@ -233,13 +234,13 @@
             cell.textLabel.font = [ILTheme regularFont:17];
             cell.textLabel.textColor = [ILTheme accentColor];
         }
-        cell.textLabel.text = @"Войти в аккаунт Google";
+        cell.textLabel.text = ILTR(@"Войти в аккаунт Google");
         cell.backgroundColor = [ILTheme cellBackground];
         return cell;
     }
     if (indexPath.row == 0) {
         ILMenuRowCell *cell = [tableView dequeueReusableCellWithIdentifier:@"MenuCell" forIndexPath:indexPath];
-        [cell configureWithIcon:@"add" title:@"Новый плейлист…" subtitle:@""];
+        [cell configureWithIcon:@"add" title:ILTR(@"Новый плейлист…") subtitle:@""];
         return cell;
     }
     NSInteger idx = indexPath.row - 1;

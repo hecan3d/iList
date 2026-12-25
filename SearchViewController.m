@@ -8,6 +8,7 @@
 #import "TrackMenu.h"
 #import "PlaylistViewController.h"
 #import "ArtistViewController.h"
+#import "Localization.h"
 
 typedef NS_ENUM(NSInteger, ILSearchMode) {
     ILSearchModeIdle = 0,
@@ -34,7 +35,7 @@ typedef NS_ENUM(NSInteger, ILSearchMode) {
         _coverView = [[UIImageView alloc] init];
         _coverView.contentMode = UIViewContentModeScaleAspectFill;
         _coverView.clipsToBounds = YES;
-        _coverView.backgroundColor = [UIColor colorWithWhite:0.9 alpha:1];
+        _coverView.backgroundColor = [ILTheme placeholderBackgroundColor];
         [self.contentView addSubview:_coverView];
         _titleLabel = [[UILabel alloc] init];
         _titleLabel.font = [ILTheme semiboldFont:17];
@@ -107,7 +108,7 @@ typedef NS_ENUM(NSInteger, ILSearchMode) {
 
 - (void)viewDidLoad {
     [super viewDidLoad];
-    self.title = @"Поиск";
+    self.title = ILTR(@"Поиск");
     self.navigationItem.largeTitleDisplayMode = UINavigationItemLargeTitleDisplayModeAlways;
     self.definesPresentationContext = YES;
     self.tableView.backgroundColor = [ILTheme background];
@@ -130,7 +131,7 @@ typedef NS_ENUM(NSInteger, ILSearchMode) {
     self.searchController.searchResultsUpdater = self;
     self.searchController.obscuresBackgroundDuringPresentation = NO;
     self.searchController.dimsBackgroundDuringPresentation = NO;
-    self.searchController.searchBar.placeholder = @"Артисты, песни, альбомы";
+    self.searchController.searchBar.placeholder = ILTR(@"Артисты, песни, альбомы");
     self.searchController.searchBar.tintColor = [ILTheme accentColor];
     self.searchController.searchBar.delegate = self;
     if (@available(iOS 11.0, *)) {
@@ -225,13 +226,13 @@ typedef NS_ENUM(NSInteger, ILSearchMode) {
     self.tableView.backgroundView = self.bgView;
     if (m == ILSearchModeLoading) {
         [self.bgSpinner startAnimating];
-        self.bgLabel.text = @"Поиск…";
+        self.bgLabel.text = ILTR(@"Поиск…");
     } else if (m == ILSearchModeResults) {
         [self.bgSpinner stopAnimating];
-        self.bgLabel.text = self.bgErrorText.length ? self.bgErrorText : @"Ничего не найдено\nПопробуйте изменить запрос или другой фильтр.";
+        self.bgLabel.text = self.bgErrorText.length ? self.bgErrorText : ILTR(@"Ничего не найдено\nПопробуйте изменить запрос или другой фильтр.");
     } else {
         [self.bgSpinner stopAnimating];
-        self.bgLabel.text = @"Найдите свою музыку\nПоиск по каталогу YouTube Music";
+        self.bgLabel.text = ILTR(@"Найдите свою музыку\nПоиск по каталогу YouTube Music");
     }
 }
 
@@ -243,7 +244,7 @@ typedef NS_ENUM(NSInteger, ILSearchMode) {
         self.tableView.tableHeaderView = nil;
         return;
     }
-    NSArray<NSString *> *titles = @[@"Песни", @"Плейлисты", @"Альбомы", @"Исполнители"];
+    NSArray<NSString *> *titles = @[ILTR(@"Песни"), ILTR(@"Плейлисты"), ILTR(@"Альбомы"), ILTR(@"Исполнители")];
     CGFloat w = self.tableView.bounds.size.width;
     if (w < 10) w = 414;
     UIView *header = [[UIView alloc] initWithFrame:CGRectMake(0, 0, w, 50)];
@@ -282,8 +283,8 @@ typedef NS_ENUM(NSInteger, ILSearchMode) {
             b.backgroundColor = [ILTheme accentColor];
             [b setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
         } else {
-            b.backgroundColor = [UIColor colorWithRed:0.949 green:0.949 blue:0.969 alpha:1.0];
-            [b setTitleColor:[UIColor blackColor] forState:UIControlStateNormal];
+            b.backgroundColor = [ILTheme chipBackgroundColor];
+            [b setTitleColor:[ILTheme textColor] forState:UIControlStateNormal];
         }
     }
 }
@@ -397,8 +398,8 @@ typedef NS_ENUM(NSInteger, ILSearchMode) {
 }
 
 - (NSString *)friendlyError:(NSError *)error {
-    if ([error.domain isEqualToString:NSURLErrorDomain]) return @"Нет подключения к сети.\nПроверьте интернет и попробуйте ещё раз.";
-    return error.localizedDescription ?: @"Ошибка загрузки.";
+    if ([error.domain isEqualToString:NSURLErrorDomain]) return ILTR(@"Нет подключения к сети.\nПроверьте интернет и попробуйте ещё раз.");
+    return error.localizedDescription ?: ILTR(@"Ошибка загрузки.");
 }
 
 - (void)runQueryFromUI:(NSString *)q {
@@ -425,8 +426,8 @@ typedef NS_ENUM(NSInteger, ILSearchMode) {
 
 - (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
     ILSearchMode m = [self mode];
-    if (m == ILSearchModeSuggestions) return @"Подсказки";
-    if (m == ILSearchModeHistory) return @"История поиска";
+    if (m == ILSearchModeSuggestions) return ILTR(@"Подсказки");
+    if (m == ILSearchModeHistory) return ILTR(@"История поиска");
     return nil;
 }
 
@@ -463,7 +464,7 @@ typedef NS_ENUM(NSInteger, ILSearchMode) {
             cell.imageView.image = [ILTheme icon:@"history" size:18];
             cell.imageView.tintColor = [ILTheme secondaryText];
         } else {
-            cell.textLabel.text = @"Очистить историю";
+            cell.textLabel.text = ILTR(@"Очистить историю");
             cell.textLabel.font = [ILTheme regularFont:16];
             cell.textLabel.textColor = [ILTheme accentColor];
             cell.textLabel.textAlignment = NSTextAlignmentCenter;

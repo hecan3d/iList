@@ -21,7 +21,7 @@ const CGFloat ILMiniPlayerHeight = 56.0;
 - (instancetype)initWithFrame:(CGRect)frame {
     self = [super initWithFrame:frame];
     if (self) {
-        self.backgroundColor = [UIColor whiteColor];
+        self.backgroundColor = [ILTheme cellBackground];
         self.hidden = YES;
         _hairline = [[UIView alloc] init];
         _hairline.backgroundColor = [ILTheme separatorColor];
@@ -30,11 +30,11 @@ const CGFloat ILMiniPlayerHeight = 56.0;
         _artView.contentMode = UIViewContentModeScaleAspectFill;
         _artView.clipsToBounds = YES;
         _artView.layer.cornerRadius = 3;
-        _artView.backgroundColor = [UIColor colorWithWhite:0.9 alpha:1];
+        _artView.backgroundColor = [ILTheme placeholderBackgroundColor];
         [self addSubview:_artView];
         _titleLabel = [[UILabel alloc] init];
         _titleLabel.font = [ILTheme semiboldFont:14];
-        _titleLabel.textColor = [UIColor blackColor];
+        _titleLabel.textColor = [ILTheme textColor];
         _titleLabel.lineBreakMode = NSLineBreakByTruncatingTail;
         [self addSubview:_titleLabel];
         _subtitleLabel = [[UILabel alloc] init];

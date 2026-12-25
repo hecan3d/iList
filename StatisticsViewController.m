@@ -2,6 +2,7 @@
 #import "Theme.h"
 #import "Player.h"
 #import "Stats.h"
+#import "Localization.h"
 
 @interface ILStatRowCell : UITableViewCell
 @property (nonatomic, strong) UILabel *rankLabel;
@@ -84,7 +85,7 @@
         _nameLabel.textColor = [ILTheme secondaryText];
         [self.contentView addSubview:_nameLabel];
         _barBg = [[UIView alloc] init];
-        _barBg.backgroundColor = [UIColor colorWithWhite:0.9 alpha:1.0];
+        _barBg.backgroundColor = [ILTheme chipBackgroundColor];
         _barBg.layer.cornerRadius = 5;
         _barBg.clipsToBounds = YES;
         [self.contentView addSubview:_barBg];
@@ -145,7 +146,7 @@
 
 - (void)viewDidLoad {
     [super viewDidLoad];
-    self.title = @"Статистика";
+    self.title = ILTR(@"Статистика");
     self.navigationItem.largeTitleDisplayMode = UINavigationItemLargeTitleDisplayModeNever;
     self.tableView.backgroundColor = [ILTheme background];
     self.tableView.separatorStyle = UITableViewCellSeparatorStyleNone;
@@ -155,11 +156,11 @@
     self.headerView = [[UIView alloc] initWithFrame:CGRectMake(0, 0, 320, 106)];
     self.headerView.backgroundColor = [ILTheme background];
     self.timeValue = [self addColumnValue];
-    self.timeCaption = [self addColumnCaption:@"время в музыке"];
+    self.timeCaption = [self addColumnCaption:ILTR(@"время в музыке")];
     self.playsValue = [self addColumnValue];
-    self.playsCaption = [self addColumnCaption:@"прослушиваний"];
+    self.playsCaption = [self addColumnCaption:ILTR(@"прослушиваний")];
     self.tracksValue = [self addColumnValue];
-    self.tracksCaption = [self addColumnCaption:@"треков"];
+    self.tracksCaption = [self addColumnCaption:ILTR(@"треков")];
     self.tableView.tableHeaderView = self.headerView;
 
     UIView *bg = [[UIView alloc] initWithFrame:CGRectMake(0, 0, 320, 300)];
@@ -168,7 +169,7 @@
     self.emptyLabel.textAlignment = NSTextAlignmentCenter;
     self.emptyLabel.font = [ILTheme regularFont:15];
     self.emptyLabel.textColor = [ILTheme secondaryText];
-    self.emptyLabel.text = @"Статистика появится после первых прослушиваний.\nСлушай музыку — и всё посчитается.";
+    self.emptyLabel.text = ILTR(@"Статистика появится после первых прослушиваний.\nСлушай музыку — и всё посчитается.");
     self.emptyLabel.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleLeftMargin | UIViewAutoresizingFlexibleRightMargin;
     [bg addSubview:self.emptyLabel];
     self.tableView.backgroundView = bg;
@@ -222,10 +223,10 @@
 
 - (NSString *)longDuration:(NSTimeInterval)seconds {
     NSInteger s = (NSInteger)seconds;
-    if (s < 60) return [NSString stringWithFormat:@"%ld сек", (long)s];
+    if (s < 60) return [NSString stringWithFormat:ILTR(@"%ld сек"), (long)s];
     NSInteger m = s / 60;
-    if (m < 60) return [NSString stringWithFormat:@"%ld мин", (long)m];
-    return [NSString stringWithFormat:@"%ld ч %02ld мин", (long)(m / 60), (long)(m % 60)];
+    if (m < 60) return [NSString stringWithFormat:ILTR(@"%ld мин"), (long)m];
+    return [NSString stringWithFormat:ILTR(@"%ld ч %02ld мин"), (long)(m / 60), (long)(m % 60)];
 }
 
 - (void)reloadStats {
@@ -258,7 +259,7 @@
 
 - (NSString *)shortValue:(NSInteger)plays seconds:(NSTimeInterval)sec {
     NSInteger s = (NSInteger)sec;
-    NSString *dur = s >= 60 ? [NSString stringWithFormat:@"%ld:%02ld", (long)(s / 60), (long)(s % 60)] : [NSString stringWithFormat:@"%ldс", (long)s];
+    NSString *dur = s >= 60 ? [NSString stringWithFormat:@"%ld:%02ld", (long)(s / 60), (long)(s % 60)] : [NSString stringWithFormat:ILTR(@"%ldс"), (long)s];
     return [NSString stringWithFormat:@"%ld× · %@", (long)plays, dur];
 }
 
@@ -278,10 +279,10 @@
 }
 
 - (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
-    if (section == 0) return @"Топ треков";
-    if (section == 1) return @"Топ исполнителей";
-    if (section == 2) return @"По дням (2 недели)";
-    return @"По часам суток";
+    if (section == 0) return ILTR(@"Топ треков");
+    if (section == 1) return ILTR(@"Топ исполнителей");
+    if (section == 2) return ILTR(@"По дням (2 недели)");
+    return ILTR(@"По часам суток");
 }
 
 - (CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section {
@@ -306,7 +307,7 @@
             NSDictionary *row = self.topArtists[indexPath.row];
             [cell configureWithRank:[NSString stringWithFormat:@"%ld", (long)(indexPath.row + 1)]
                               title:row[@"artist"] ?: @""
-                           subtitle:@"исполнитель"
+                           subtitle:ILTR(@"исполнитель")
                               value:[self shortValue:[row[@"plays"] integerValue] seconds:[row[@"seconds"] doubleValue]]];
         }
         return cell;

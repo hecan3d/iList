@@ -16,11 +16,13 @@ Written from scratch in Objective-C with UIKit and AVFoundation — no Compose, 
 - **Player** — background playback and lock-screen controls (Now Playing), tap/drag seek, shuffle, repeat (off / all / one), sleep timer, queue with play-next / add / remove, like ❤️, radio by track
 - **Radio** — 50-track `RDAMVM…` mix for any song
 - **Offline cache** — tracks are fetched with byte-range requests and cached locally; per-track cache screen (delete one / clear all)
+- **Lyrics** — plain and synced LRC lyrics from lrclib, with current-line highlighting
 - **Stats & history** — top tracks / artists, total listening time, plays by day and hour, recently played
+- **Localization** — Russian and English; follows the system language by default, switchable in Settings
+- **Appearance** — light and dark themes, 6 accent colors
+- **Scrobbling** — ListenBrainz (token) and Last.fm (web sign-in)
 - **Persistent state** — queue, current track, position, shuffle/repeat and playlist sort settings survive restarts
 - **iOS 12 UI** — classic Music-app look with Ionicons-style glyphs
-
-Planned: lyrics (lrclib), dark theme + accent colors, ListenBrainz / Last.fm scrobbling (API code is in place).
 
 ## How it works
 
@@ -49,7 +51,8 @@ uicache -p /Applications/iList.app
 - `InnerTube.*` — API client (search, browse, playlists, likes, radio, artist pages, lyrics, playlist mutations)
 - `Player.*` — `AVPlayer` wrapper: queue, cache, background audio, Now Playing, stats/scrobbling hooks
 - `Stats.*` — local listening statistics and search history
-- `Scrobble.*` — ListenBrainz / Last.fm API
+- `Scrobble.*` — ListenBrainz / Last.fm scrobbling
+- `Localization.*` + `Resources/en_strings.plist` — Russian/English UI strings
 - `*ViewController.*`, `Cells.*`, `HomeCells.*`, `TrackMenu.*`, `Theme.*`, `Artwork.*` — UI
 - `Resources/` — `Info.plist`, icons, launch images
 

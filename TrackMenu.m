@@ -2,10 +2,11 @@
 #import "Theme.h"
 #import "InnerTube.h"
 #import "Player.h"
+#import "Localization.h"
 
 static void ILMenuAlert(UIViewController *vc, NSString *title, NSString *message) {
     UIAlertController *a = [UIAlertController alertControllerWithTitle:title message:message preferredStyle:UIAlertControllerStyleAlert];
-    [a addAction:[UIAlertAction actionWithTitle:@"Ок" style:UIAlertActionStyleDefault handler:nil]];
+    [a addAction:[UIAlertAction actionWithTitle:ILTR(@"Ок") style:UIAlertActionStyleDefault handler:nil]];
     [vc presentViewController:a animated:YES completion:nil];
 }
 
@@ -40,48 +41,48 @@ void ILShowToast(UIView *view, NSString *text) {
 }
 
 void ILPromptCreatePlaylist(UIViewController *vc, ILTrack *track, void (^onCreated)(ILPlaylist *playlist)) {
-    UIAlertController *a = [UIAlertController alertControllerWithTitle:@"Новый плейлист" message:nil preferredStyle:UIAlertControllerStyleAlert];
+    UIAlertController *a = [UIAlertController alertControllerWithTitle:ILTR(@"Новый плейлист") message:nil preferredStyle:UIAlertControllerStyleAlert];
     [a addTextFieldWithConfigurationHandler:^(UITextField *tf) {
-        tf.placeholder = @"Название";
+        tf.placeholder = ILTR(@"Название");
         tf.autocapitalizationType = UITextAutocapitalizationTypeSentences;
     }];
-    [a addAction:[UIAlertAction actionWithTitle:@"Создать" style:UIAlertActionStyleDefault handler:^(UIAlertAction *act) {
+    [a addAction:[UIAlertAction actionWithTitle:ILTR(@"Создать") style:UIAlertActionStyleDefault handler:^(UIAlertAction *act) {
         NSString *name = [a.textFields.firstObject.text stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
-        if (name.length == 0) name = @"Новый плейлист";
-        ILShowToast(vc.view, @"Создаём плейлист…");
+        if (name.length == 0) name = ILTR(@"Новый плейлист");
+        ILShowToast(vc.view, ILTR(@"Создаём плейлист…"));
         [[ILInnerTube shared] createPlaylistWithTitle:name videoIds:(track ? @[track.videoId] : @[]) completion:^(ILPlaylist *playlist, NSError *error) {
-            if (error) { ILMenuAlert(vc, @"Не удалось создать плейлист", error.localizedDescription); return; }
-            ILShowToast(vc.view, [NSString stringWithFormat:@"Создан плейлист «%@»", name]);
+            if (error) { ILMenuAlert(vc, ILTR(@"Не удалось создать плейлист"), error.localizedDescription); return; }
+            ILShowToast(vc.view, [NSString stringWithFormat:ILTR(@"Создан плейлист «%@»"), name]);
             if (onCreated) onCreated(playlist);
         }];
     }]];
-    [a addAction:[UIAlertAction actionWithTitle:@"Отмена" style:UIAlertActionStyleCancel handler:nil]];
+    [a addAction:[UIAlertAction actionWithTitle:ILTR(@"Отмена") style:UIAlertActionStyleCancel handler:nil]];
     [vc presentViewController:a animated:YES completion:nil];
 }
 
 static void ILShowPlaylistPicker(UIViewController *vc, ILTrack *track) {
-    ILShowToast(vc.view, @"Загружаем плейлисты…");
+    ILShowToast(vc.view, ILTR(@"Загружаем плейлисты…"));
     [[ILInnerTube shared] fetchUserPlaylistsWithCompletion:^(NSArray<ILPlaylist *> *playlists, NSError *error) {
-        if (error) { ILMenuAlert(vc, @"Не удалось получить плейлисты", error.localizedDescription); return; }
-        UIAlertController *sheet = [UIAlertController alertControllerWithTitle:@"Добавить в плейлист" message:track.title preferredStyle:UIAlertControllerStyleActionSheet];
+        if (error) { ILMenuAlert(vc, ILTR(@"Не удалось получить плейлисты"), error.localizedDescription); return; }
+        UIAlertController *sheet = [UIAlertController alertControllerWithTitle:ILTR(@"Добавить в плейлист") message:track.title preferredStyle:UIAlertControllerStyleActionSheet];
         NSInteger added = 0;
         for (ILPlaylist *p in playlists) {
             if (p.isLiked) continue;
             [sheet addAction:[UIAlertAction actionWithTitle:p.title style:UIAlertActionStyleDefault handler:^(UIAlertAction *act) {
-                ILShowToast(vc.view, @"Добавляем…");
+                ILShowToast(vc.view, ILTR(@"Добавляем…"));
                 [[ILInnerTube shared] addVideo:track.videoId toPlaylist:p completion:^(NSError *e) {
-                    if (e) ILMenuAlert(vc, @"Не удалось добавить", e.localizedDescription);
-                    else ILShowToast(vc.view, [NSString stringWithFormat:@"Добавлено в «%@»", p.title]);
+                    if (e) ILMenuAlert(vc, ILTR(@"Не удалось добавить"), e.localizedDescription);
+                    else ILShowToast(vc.view, [NSString stringWithFormat:ILTR(@"Добавлено в «%@»"), p.title]);
                 }];
             }]];
             if (++added >= 60) break;
         }
-        [sheet addAction:[UIAlertAction actionWithTitle:@"Создать новый плейлист…" style:UIAlertActionStyleDefault handler:^(UIAlertAction *act) {
+        [sheet addAction:[UIAlertAction actionWithTitle:ILTR(@"Создать новый плейлист…") style:UIAlertActionStyleDefault handler:^(UIAlertAction *act) {
             dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.35 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
                 ILPromptCreatePlaylist(vc, track, nil);
             });
         }]];
-        [sheet addAction:[UIAlertAction actionWithTitle:@"Отмена" style:UIAlertActionStyleCancel handler:nil]];
+        [sheet addAction:[UIAlertAction actionWithTitle:ILTR(@"Отмена") style:UIAlertActionStyleCancel handler:nil]];
         [vc presentViewController:sheet animated:YES completion:nil];
     }];
 }
@@ -97,54 +98,54 @@ void ILShowTrackMenu(UIViewController *vc, ILTrack *track, ILPlaylist *playlist,
 
     UIAlertController *a = [UIAlertController alertControllerWithTitle:track.title message:track.artist preferredStyle:UIAlertControllerStyleActionSheet];
 
-    [a addAction:[UIAlertAction actionWithTitle:@"Радио по треку" style:UIAlertActionStyleDefault handler:^(UIAlertAction *act) {
-        ILShowToast(vc.view, @"Запускаем радио…");
+    [a addAction:[UIAlertAction actionWithTitle:ILTR(@"Радио по треку") style:UIAlertActionStyleDefault handler:^(UIAlertAction *act) {
+        ILShowToast(vc.view, ILTR(@"Запускаем радио…"));
         [tube fetchRadioForVideo:track.videoId completion:^(NSArray<ILTrack *> *tracks, NSError *error) {
             if (error || tracks.count == 0) {
-                ILMenuAlert(vc, @"Радио недоступно", error.localizedDescription ?: @"Не удалось получить список треков");
+                ILMenuAlert(vc, ILTR(@"Радио недоступно"), error.localizedDescription ?: ILTR(@"Не удалось получить список треков"));
                 return;
             }
             [player playTracks:tracks startIndex:0];
         }];
     }]];
-    [a addAction:[UIAlertAction actionWithTitle:@"Играть следующим" style:UIAlertActionStyleDefault handler:^(UIAlertAction *act) {
+    [a addAction:[UIAlertAction actionWithTitle:ILTR(@"Играть следующим") style:UIAlertActionStyleDefault handler:^(UIAlertAction *act) {
         [player insertPlayNext:track];
-        ILShowToast(vc.view, @"Играет следующим");
+        ILShowToast(vc.view, ILTR(@"Играет следующим"));
     }]];
-    [a addAction:[UIAlertAction actionWithTitle:@"В очередь" style:UIAlertActionStyleDefault handler:^(UIAlertAction *act) {
+    [a addAction:[UIAlertAction actionWithTitle:ILTR(@"В очередь") style:UIAlertActionStyleDefault handler:^(UIAlertAction *act) {
         [player addToQueue:track];
-        ILShowToast(vc.view, @"Добавлено в очередь");
+        ILShowToast(vc.view, ILTR(@"Добавлено в очередь"));
     }]];
-    [a addAction:[UIAlertAction actionWithTitle:(liked ? @"Убрать из «Мне нравится»" : @"Мне нравится") style:UIAlertActionStyleDefault handler:^(UIAlertAction *act) {
-        if (!logged) { ILMenuAlert(vc, @"Войдите в аккаунт", @"Лайки сохраняются в «Мне нравится» YouTube Music — войдите во вкладке «Аккаунт»."); return; }
+    [a addAction:[UIAlertAction actionWithTitle:(liked ? ILTR(@"Убрать из «Мне нравится»") : ILTR(@"Мне нравится")) style:UIAlertActionStyleDefault handler:^(UIAlertAction *act) {
+        if (!logged) { ILMenuAlert(vc, ILTR(@"Войдите в аккаунт"), ILTR(@"Лайки сохраняются в «Мне нравится» YouTube Music — войдите во вкладке «Аккаунт».")); return; }
         [tube setLiked:!liked forVideo:track.videoId completion:^(NSError *error) {
-            if (error) { ILMenuAlert(vc, @"Не удалось", error.localizedDescription); return; }
-            ILShowToast(vc.view, liked ? @"Убрано из «Мне нравится»" : @"Добавлено в «Мне нравится»");
+            if (error) { ILMenuAlert(vc, ILTR(@"Не удалось"), error.localizedDescription); return; }
+            ILShowToast(vc.view, liked ? ILTR(@"Убрано из «Мне нравится»") : ILTR(@"Добавлено в «Мне нравится»"));
         }];
     }]];
     if ([player isTrackCached:track.videoId]) {
-        [a addAction:[UIAlertAction actionWithTitle:@"Удалить из кэша" style:UIAlertActionStyleDestructive handler:^(UIAlertAction *act) {
+        [a addAction:[UIAlertAction actionWithTitle:ILTR(@"Удалить из кэша") style:UIAlertActionStyleDestructive handler:^(UIAlertAction *act) {
             [player deleteCachedVideo:track.videoId];
-            ILShowToast(vc.view, @"Удалено из кэша");
+            ILShowToast(vc.view, ILTR(@"Удалено из кэша"));
             if (onChanged) onChanged();
         }]];
     }
     if (logged) {
-        [a addAction:[UIAlertAction actionWithTitle:@"Добавить в плейлист…" style:UIAlertActionStyleDefault handler:^(UIAlertAction *act) {
+        [a addAction:[UIAlertAction actionWithTitle:ILTR(@"Добавить в плейлист…") style:UIAlertActionStyleDefault handler:^(UIAlertAction *act) {
             dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.35 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
                 ILShowPlaylistPicker(vc, track);
             });
         }]];
     }
     if (canRemove) {
-        [a addAction:[UIAlertAction actionWithTitle:@"Убрать из плейлиста" style:UIAlertActionStyleDestructive handler:^(UIAlertAction *act) {
+        [a addAction:[UIAlertAction actionWithTitle:ILTR(@"Убрать из плейлиста") style:UIAlertActionStyleDestructive handler:^(UIAlertAction *act) {
             [tube removeTrack:track fromPlaylist:playlist completion:^(NSError *error) {
-                if (error) { ILMenuAlert(vc, @"Не удалось убрать трек", error.localizedDescription); return; }
-                ILShowToast(vc.view, @"Убрано из плейлиста");
+                if (error) { ILMenuAlert(vc, ILTR(@"Не удалось убрать трек"), error.localizedDescription); return; }
+                ILShowToast(vc.view, ILTR(@"Убрано из плейлиста"));
                 if (onChanged) onChanged();
             }];
         }]];
     }
-    [a addAction:[UIAlertAction actionWithTitle:@"Отмена" style:UIAlertActionStyleCancel handler:nil]];
+    [a addAction:[UIAlertAction actionWithTitle:ILTR(@"Отмена") style:UIAlertActionStyleCancel handler:nil]];
     [vc presentViewController:a animated:YES completion:nil];
 }

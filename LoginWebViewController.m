@@ -3,6 +3,7 @@
 #import "Theme.h"
 #import "InnerTube.h"
 #import "Log.h"
+#import "Localization.h"
 
 @interface LoginWebViewController () <WKNavigationDelegate>
 @property (nonatomic, strong) WKWebView *webView;
@@ -18,8 +19,8 @@
 
 - (void)viewDidLoad {
     [super viewDidLoad];
-    self.view.backgroundColor = [UIColor whiteColor];
-    self.title = @"Вход в аккаунт";
+    self.view.backgroundColor = [ILTheme background];
+    self.title = ILTR(@"Вход в аккаунт");
     self.navigationItem.leftBarButtonItem = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemCancel target:self action:@selector(onCancel)];
     self.spinner = [[UIActivityIndicatorView alloc] initWithActivityIndicatorStyle:UIActivityIndicatorViewStyleGray];
     self.spinner.hidesWhenStopped = YES;
@@ -46,7 +47,7 @@
     [self.hud addSubview:sp];
     self.hudLabel = [[UILabel alloc] initWithFrame:CGRectMake(20, self.view.bounds.size.height / 2.0 + 8, self.view.bounds.size.width - 40, 44)];
     self.hudLabel.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleTopMargin | UIViewAutoresizingFlexibleBottomMargin;
-    self.hudLabel.text = @"Входим в аккаунт…";
+    self.hudLabel.text = ILTR(@"Входим в аккаунт…");
     self.hudLabel.font = [ILTheme regularFont:16];
     self.hudLabel.textColor = [ILTheme secondaryText];
     self.hudLabel.textAlignment = NSTextAlignmentCenter;
@@ -134,11 +135,11 @@
 
 - (void)showLoadError:(NSError *)error {
     if (self.presentedViewController) return;
-    UIAlertController *a = [UIAlertController alertControllerWithTitle:@"Не удалось загрузить страницу"
-                                                              message:error.localizedDescription ?: @"Проверьте подключение к интернету."
+    UIAlertController *a = [UIAlertController alertControllerWithTitle:ILTR(@"Не удалось загрузить страницу")
+                                                              message:error.localizedDescription ?: ILTR(@"Проверьте подключение к интернету.")
                                                        preferredStyle:UIAlertControllerStyleAlert];
-    [a addAction:[UIAlertAction actionWithTitle:@"Повторить" style:UIAlertActionStyleDefault handler:^(UIAlertAction *act) { [self loadLoginPage]; }]];
-    [a addAction:[UIAlertAction actionWithTitle:@"Отмена" style:UIAlertActionStyleCancel handler:nil]];
+    [a addAction:[UIAlertAction actionWithTitle:ILTR(@"Повторить") style:UIAlertActionStyleDefault handler:^(UIAlertAction *act) { [self loadLoginPage]; }]];
+    [a addAction:[UIAlertAction actionWithTitle:ILTR(@"Отмена") style:UIAlertActionStyleCancel handler:nil]];
     [self presentViewController:a animated:YES completion:nil];
 }
 
@@ -149,7 +150,7 @@
     self.validationAttempts = 0;
     [self.spinner startAnimating];
     self.webView.userInteractionEnabled = NO;
-    [self showHud:@"Входим в аккаунт…"];
+    [self showHud:ILTR(@"Входим в аккаунт…")];
     ILLog(@"login: tryExtractAuth start");
     [self attemptExtractWithRetries:100];
 }
@@ -200,7 +201,7 @@
         lastLogged = info;
     }
     if (visitor.length > 10 && cookieHeader.length > 0 && cookieOk) {
-        self.hudLabel.text = @"Проверяем аккаунт…";
+        self.hudLabel.text = ILTR(@"Проверяем аккаунт…");
         self.validationAttempts++;
         __weak LoginWebViewController *weak = self;
         [[ILInnerTube shared] loginWithCookie:cookieHeader visitorData:visitor dataSyncId:dataSyncId authUser:authUser completion:^(ILAccountInfo *acct, NSError *error) {
@@ -217,7 +218,7 @@
                 [presenter dismissViewControllerAnimated:YES completion:^{ if (done) done(); }];
             } else {
                 ILLog(@"login: validation failed (%ld) %@", (long)s.validationAttempts, error.localizedDescription);
-                s.lastExtractInfo = [NSString stringWithFormat:@"проверка аккаунта: %@", error.localizedDescription ?: @"ошибка"];
+                s.lastExtractInfo = [NSString stringWithFormat:ILTR(@"проверка аккаунта: %@"), error.localizedDescription ?: ILTR(@"ошибка")];
                 if (s.validationAttempts < 2) {
                     dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.8 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
                         if (s.extracting) [s handleExtractAttempt:left cfg:cfg cookies:cookies];
@@ -242,11 +243,11 @@
     self.webView.userInteractionEnabled = YES;
     ILLog(@"login: FAILED %@", self.lastExtractInfo);
     NSString *detail = self.lastExtractInfo.length ? [NSString stringWithFormat:@"\n\n%@", self.lastExtractInfo] : @"";
-    UIAlertController *a = [UIAlertController alertControllerWithTitle:@"Не удалось войти"
-                                                              message:[@"Не получилось получить данные авторизации. Попробуйте войти ещё раз." stringByAppendingString:detail]
+    UIAlertController *a = [UIAlertController alertControllerWithTitle:ILTR(@"Не удалось войти")
+                                                              message:[ILTR(@"Не получилось получить данные авторизации. Попробуйте войти ещё раз.") stringByAppendingString:detail]
                                                        preferredStyle:UIAlertControllerStyleAlert];
-    [a addAction:[UIAlertAction actionWithTitle:@"Повторить" style:UIAlertActionStyleDefault handler:^(UIAlertAction *act) { [self tryExtractAuth]; }]];
-    [a addAction:[UIAlertAction actionWithTitle:@"Отмена" style:UIAlertActionStyleCancel handler:nil]];
+    [a addAction:[UIAlertAction actionWithTitle:ILTR(@"Повторить") style:UIAlertActionStyleDefault handler:^(UIAlertAction *act) { [self tryExtractAuth]; }]];
+    [a addAction:[UIAlertAction actionWithTitle:ILTR(@"Отмена") style:UIAlertActionStyleCancel handler:nil]];
     [self presentViewController:a animated:YES completion:nil];
 }
 

@@ -6,6 +6,7 @@
 #import "Player.h"
 #import "Stats.h"
 #import "TrackMenu.h"
+#import "Localization.h"
 
 typedef NS_ENUM(NSInteger, ILPlaylistSortMode) {
     ILPlaylistSortOriginal = 0,
@@ -90,7 +91,7 @@ typedef NS_ENUM(NSInteger, ILPlaylistSortMode) {
     self.searchController.searchResultsUpdater = self;
     self.searchController.obscuresBackgroundDuringPresentation = NO;
     self.searchController.dimsBackgroundDuringPresentation = NO;
-    self.searchController.searchBar.placeholder = @"Поиск в плейлисте";
+    self.searchController.searchBar.placeholder = ILTR(@"Поиск в плейлисте");
     self.searchController.searchBar.tintColor = [ILTheme accentColor];
     self.searchController.searchBar.delegate = self;
     if (@available(iOS 11.0, *)) {
@@ -112,7 +113,7 @@ typedef NS_ENUM(NSInteger, ILPlaylistSortMode) {
     self.coverView.contentMode = UIViewContentModeScaleAspectFill;
     self.coverView.clipsToBounds = YES;
     self.coverView.layer.cornerRadius = 6;
-    self.coverView.backgroundColor = [UIColor colorWithWhite:0.92 alpha:1];
+    self.coverView.backgroundColor = [ILTheme placeholderBackgroundColor];
     [self.headerView addSubview:self.coverView];
     self.headerTitle = [[UILabel alloc] init];
     self.headerTitle.font = [ILTheme boldFont:22];
@@ -132,8 +133,8 @@ typedef NS_ENUM(NSInteger, ILPlaylistSortMode) {
     self.headerCount.textAlignment = NSTextAlignmentCenter;
     [self.headerView addSubview:self.headerCount];
 
-    self.playButton = [self makePillButton:@"Слушать" icon:@"play" action:@selector(onPlayAll)];
-    self.shuffleButton = [self makePillButton:@"Перемешать" icon:@"shuffle" action:@selector(onShuffleAll)];
+    self.playButton = [self makePillButton:ILTR(@"Слушать") icon:@"play" action:@selector(onPlayAll)];
+    self.shuffleButton = [self makePillButton:ILTR(@"Перемешать") icon:@"shuffle" action:@selector(onShuffleAll)];
     [self.headerView addSubview:self.playButton];
     [self.headerView addSubview:self.shuffleButton];
     self.tableView.tableHeaderView = self.headerView;
@@ -186,15 +187,15 @@ typedef NS_ENUM(NSInteger, ILPlaylistSortMode) {
     self.tableView.backgroundView = self.bgView;
     if (self.loading && self.tracks.count == 0) {
         [self.bgSpinner startAnimating];
-        self.bgLabel.text = @"Загрузка треков…";
+        self.bgLabel.text = ILTR(@"Загрузка треков…");
     } else {
         [self.bgSpinner stopAnimating];
         if (self.errorText.length && self.tracks.count == 0) {
-            self.bgLabel.text = [NSString stringWithFormat:@"%@\nПотяните вниз, чтобы повторить.", self.errorText];
+            self.bgLabel.text = [NSString stringWithFormat:ILTR(@"%@\nПотяните вниз, чтобы повторить."), self.errorText];
         } else if (self.searchQuery.length > 0 && self.tracks.count > 0) {
-            self.bgLabel.text = @"Ничего не найдено";
+            self.bgLabel.text = ILTR(@"Ничего не найдено");
         } else {
-            self.bgLabel.text = @"В плейлисте нет треков";
+            self.bgLabel.text = ILTR(@"В плейлисте нет треков");
         }
     }
 }
@@ -247,10 +248,10 @@ typedef NS_ENUM(NSInteger, ILPlaylistSortMode) {
     NSInteger n = (NSInteger)self.tracks.count;
     if (n > 0 || p.trackCount > 0) {
         if (n == 0) n = p.trackCount;
-        NSString *kind = isAlbum ? @"Альбом" : @"Плейлист";
+        NSString *kind = isAlbum ? ILTR(@"Альбом") : ILTR(@"Плейлист");
         self.headerCount.text = [NSString stringWithFormat:@"%@ • %ld %@", kind, (long)n, isAlbum ? [self tracksWord:n] : [self songsWord:n]];
     } else {
-        self.headerCount.text = isAlbum ? @"Альбом" : @"Плейлист";
+        self.headerCount.text = isAlbum ? ILTR(@"Альбом") : ILTR(@"Плейлист");
     }
     BOOL has = self.displayedTracks.count > 0;
     self.playButton.enabled = has;
@@ -278,17 +279,11 @@ typedef NS_ENUM(NSInteger, ILPlaylistSortMode) {
 }
 
 - (NSString *)songsWord:(NSInteger)n {
-    NSInteger m10 = n % 10, m100 = n % 100;
-    if (m10 == 1 && m100 != 11) return @"песня";
-    if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return @"песни";
-    return @"песен";
+    return ILPluralSongs(n);
 }
 
 - (NSString *)tracksWord:(NSInteger)n {
-    NSInteger m10 = n % 10, m100 = n % 100;
-    if (m10 == 1 && m100 != 11) return @"трек";
-    if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return @"трека";
-    return @"треков";
+    return ILPluralTracks(n);
 }
 
 #pragma mark - Sort & filter
@@ -383,64 +378,64 @@ typedef NS_ENUM(NSInteger, ILPlaylistSortMode) {
 - (void)onPlaylistMenu {
     ILPlaylist *p = self.full ?: self.playlist;
     UIAlertController *a = [UIAlertController alertControllerWithTitle:p.title message:nil preferredStyle:UIAlertControllerStyleActionSheet];
-    [a addAction:[UIAlertAction actionWithTitle:@"Переименовать…" style:UIAlertActionStyleDefault handler:^(UIAlertAction *act) {
+    [a addAction:[UIAlertAction actionWithTitle:ILTR(@"Переименовать…") style:UIAlertActionStyleDefault handler:^(UIAlertAction *act) {
         dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.35 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
             [self promptRename];
         });
     }]];
-    [a addAction:[UIAlertAction actionWithTitle:@"Удалить плейлист" style:UIAlertActionStyleDestructive handler:^(UIAlertAction *act) {
+    [a addAction:[UIAlertAction actionWithTitle:ILTR(@"Удалить плейлист") style:UIAlertActionStyleDestructive handler:^(UIAlertAction *act) {
         dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.35 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
             [self confirmDelete];
         });
     }]];
-    [a addAction:[UIAlertAction actionWithTitle:@"Обновить" style:UIAlertActionStyleDefault handler:^(UIAlertAction *act) {
+    [a addAction:[UIAlertAction actionWithTitle:ILTR(@"Обновить") style:UIAlertActionStyleDefault handler:^(UIAlertAction *act) {
         [self fetchTracks];
     }]];
-    [a addAction:[UIAlertAction actionWithTitle:@"Отмена" style:UIAlertActionStyleCancel handler:nil]];
+    [a addAction:[UIAlertAction actionWithTitle:ILTR(@"Отмена") style:UIAlertActionStyleCancel handler:nil]];
     [self presentViewController:a animated:YES completion:nil];
 }
 
 - (void)promptRename {
     ILPlaylist *p = self.full ?: self.playlist;
-    UIAlertController *a = [UIAlertController alertControllerWithTitle:@"Переименовать плейлист" message:nil preferredStyle:UIAlertControllerStyleAlert];
+    UIAlertController *a = [UIAlertController alertControllerWithTitle:ILTR(@"Переименовать плейлист") message:nil preferredStyle:UIAlertControllerStyleAlert];
     [a addTextFieldWithConfigurationHandler:^(UITextField *tf) {
         tf.text = p.title;
         tf.clearButtonMode = UITextFieldViewModeWhileEditing;
     }];
     __weak PlaylistViewController *weak = self;
-    [a addAction:[UIAlertAction actionWithTitle:@"Сохранить" style:UIAlertActionStyleDefault handler:^(UIAlertAction *act) {
+    [a addAction:[UIAlertAction actionWithTitle:ILTR(@"Сохранить") style:UIAlertActionStyleDefault handler:^(UIAlertAction *act) {
         PlaylistViewController *s = weak;
         if (!s) return;
         NSString *name = [a.textFields.firstObject.text stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
         if (name.length == 0 || [name isEqualToString:p.title]) return;
         [[ILInnerTube shared] renamePlaylist:p title:name completion:^(NSError *error) {
-            if (error) { ILShowToast(s.view, error.localizedDescription ?: @"Не удалось переименовать"); return; }
+            if (error) { ILShowToast(s.view, error.localizedDescription ?: ILTR(@"Не удалось переименовать")); return; }
             s.full.title = name;
             s.playlist.title = name;
             s.title = name;
             [s updateHeader];
-            ILShowToast(s.view, @"Плейлист переименован");
+            ILShowToast(s.view, ILTR(@"Плейлист переименован"));
         }];
     }]];
-    [a addAction:[UIAlertAction actionWithTitle:@"Отмена" style:UIAlertActionStyleCancel handler:nil]];
+    [a addAction:[UIAlertAction actionWithTitle:ILTR(@"Отмена") style:UIAlertActionStyleCancel handler:nil]];
     [self presentViewController:a animated:YES completion:nil];
 }
 
 - (void)confirmDelete {
     ILPlaylist *p = self.full ?: self.playlist;
-    UIAlertController *a = [UIAlertController alertControllerWithTitle:[NSString stringWithFormat:@"Удалить плейлист «%@»?", p.title]
-                                                              message:@"Треки останутся в YouTube Music, удалится только плейлист."
+    UIAlertController *a = [UIAlertController alertControllerWithTitle:[NSString stringWithFormat:ILTR(@"Удалить плейлист «%@»?"), p.title]
+                                                              message:ILTR(@"Треки останутся в YouTube Music, удалится только плейлист.")
                                                        preferredStyle:UIAlertControllerStyleAlert];
     __weak PlaylistViewController *weak = self;
-    [a addAction:[UIAlertAction actionWithTitle:@"Удалить" style:UIAlertActionStyleDestructive handler:^(UIAlertAction *act) {
+    [a addAction:[UIAlertAction actionWithTitle:ILTR(@"Удалить") style:UIAlertActionStyleDestructive handler:^(UIAlertAction *act) {
         PlaylistViewController *s = weak;
         if (!s) return;
         [[ILInnerTube shared] deletePlaylist:p completion:^(NSError *error) {
-            if (error) { ILShowToast(s.view, error.localizedDescription ?: @"Не удалось удалить"); return; }
+            if (error) { ILShowToast(s.view, error.localizedDescription ?: ILTR(@"Не удалось удалить")); return; }
             [s.navigationController popViewControllerAnimated:YES];
         }];
     }]];
-    [a addAction:[UIAlertAction actionWithTitle:@"Отмена" style:UIAlertActionStyleCancel handler:nil]];
+    [a addAction:[UIAlertAction actionWithTitle:ILTR(@"Отмена") style:UIAlertActionStyleCancel handler:nil]];
     [self presentViewController:a animated:YES completion:nil];
 }
 
@@ -451,16 +446,16 @@ typedef NS_ENUM(NSInteger, ILPlaylistSortMode) {
 }
 
 - (void)onSort {
-    NSArray<NSString *> *titles = @[@"Порядок плейлиста", @"Недавно добавленные", @"Название", @"Исполнитель",
-                                    @"Альбом", @"Длительность", @"Год", @"Чаще всего воспроизводимые",
-                                    @"Последнее использование", @"Время прослушивания"];
-    NSMutableString *title = [NSMutableString stringWithString:@"Порядок плейлиста"];
+    NSArray<NSString *> *titles = @[ILTR(@"Порядок плейлиста"), ILTR(@"Недавно добавленные"), ILTR(@"Название"), ILTR(@"Исполнитель"),
+                                    ILTR(@"Альбом"), ILTR(@"Длительность"), ILTR(@"Год"), ILTR(@"Чаще всего воспроизводимые"),
+                                    ILTR(@"Последнее использование"), ILTR(@"Время прослушивания")];
+    NSMutableString *title = [NSMutableString stringWithString:ILTR(@"Порядок плейлиста")];
     if (self.sortMode != ILPlaylistSortOriginal && self.sortMode != ILPlaylistSortDateAdded) {
-        [title appendFormat:@"\n%@", self.sortAscending ? @"по возрастанию ↑" : @"по убыванию ↓"];
+        [title appendFormat:@"\n%@", self.sortAscending ? ILTR(@"по возрастанию ↑") : ILTR(@"по убыванию ↓")];
     }
     UIAlertController *a = [UIAlertController alertControllerWithTitle:title message:nil preferredStyle:UIAlertControllerStyleActionSheet];
     if (self.sortMode != ILPlaylistSortOriginal && self.sortMode != ILPlaylistSortDateAdded) {
-        NSString *dirTitle = self.sortAscending ? @"Сортировать по убыванию ↓" : @"Сортировать по возрастанию ↑";
+        NSString *dirTitle = self.sortAscending ? ILTR(@"Сортировать по убыванию ↓") : ILTR(@"Сортировать по возрастанию ↑");
         [a addAction:[UIAlertAction actionWithTitle:dirTitle style:UIAlertActionStyleDefault handler:^(UIAlertAction *act) {
             self.sortAscending = !self.sortAscending;
             [self saveSortPrefs];
@@ -492,7 +487,7 @@ typedef NS_ENUM(NSInteger, ILPlaylistSortMode) {
             [s updateBg];
         }]];
     }
-    [a addAction:[UIAlertAction actionWithTitle:@"Отмена" style:UIAlertActionStyleCancel handler:nil]];
+    [a addAction:[UIAlertAction actionWithTitle:ILTR(@"Отмена") style:UIAlertActionStyleCancel handler:nil]];
     [self presentViewController:a animated:YES completion:nil];
 }
 
@@ -520,7 +515,7 @@ typedef NS_ENUM(NSInteger, ILPlaylistSortMode) {
         s.loading = NO;
         [s.refresh endRefreshing];
         if (error && (tracks == nil || tracks.count == 0)) {
-            if (s.tracks.count == 0) s.errorText = error.localizedDescription ?: @"Ошибка сети";
+            if (s.tracks.count == 0) s.errorText = error.localizedDescription ?: ILTR(@"Ошибка сети");
         } else {
             if (full) {
                 s.full = full;

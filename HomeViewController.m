@@ -6,6 +6,7 @@
 #import "PlaylistViewController.h"
 #import "HomeCells.h"
 #import "ArtistViewController.h"
+#import "Localization.h"
 
 #pragma mark - Home VC
 
@@ -29,9 +30,9 @@
 
 - (void)viewDidLoad {
     [super viewDidLoad];
-    self.title = @"Главная";
+    self.title = ILTR(@"Главная");
     self.navigationItem.largeTitleDisplayMode = UINavigationItemLargeTitleDisplayModeAlways;
-    self.tableView.backgroundColor = [UIColor whiteColor];
+    self.tableView.backgroundColor = [ILTheme background];
     self.tableView.separatorStyle = UITableViewCellSeparatorStyleNone;
     self.tableView.rowHeight = 228;
     [self.tableView registerClass:[ILHomeShelfCell class] forCellReuseIdentifier:@"ShelfCell"];
@@ -97,10 +98,10 @@
     self.tableView.backgroundView = self.bgView;
     if (self.loading) {
         [self.bgSpinner startAnimating];
-        self.bgLabel.text = @"Загрузка…";
+        self.bgLabel.text = ILTR(@"Загрузка…");
     } else {
         [self.bgSpinner stopAnimating];
-        self.bgLabel.text = self.errorText.length ? [NSString stringWithFormat:@"%@\nПотяните вниз, чтобы повторить.", self.errorText] : @"Пока пусто";
+        self.bgLabel.text = self.errorText.length ? [NSString stringWithFormat:ILTR(@"%@\nПотяните вниз, чтобы повторить."), self.errorText] : ILTR(@"Пока пусто");
     }
 }
 
@@ -163,8 +164,8 @@
             b.backgroundColor = [ILTheme accentColor];
             [b setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
         } else {
-            b.backgroundColor = [UIColor colorWithRed:0.949 green:0.949 blue:0.969 alpha:1.0];
-            [b setTitleColor:[UIColor blackColor] forState:UIControlStateNormal];
+            b.backgroundColor = [ILTheme chipBackgroundColor];
+            [b setTitleColor:[ILTheme textColor] forState:UIControlStateNormal];
         }
         i++;
     }
@@ -197,7 +198,7 @@
         s.loading = NO;
         [s.refresh endRefreshing];
         if (error) {
-            if (s.shelves.count == 0) s.errorText = error.localizedDescription ?: @"Ошибка сети";
+            if (s.shelves.count == 0) s.errorText = error.localizedDescription ?: ILTR(@"Ошибка сети");
         } else {
             s.shelves = data.shelves ?: @[];
             if (data.chips.count) s.chips = data.chips;
@@ -228,11 +229,11 @@
     ILHomeShelf *shelf = self.shelves[section];
     CGFloat w = tableView.bounds.size.width;
     UIView *v = [[UIView alloc] initWithFrame:CGRectMake(0, 0, w, 58)];
-    v.backgroundColor = [UIColor whiteColor];
+    v.backgroundColor = [ILTheme background];
     BOOL hasStrap = shelf.strapline.length > 0;
     UILabel *title = [[UILabel alloc] initWithFrame:CGRectMake(20, hasStrap ? 8 : 14, w - 40, 28)];
     title.font = [ILTheme boldFont:22];
-    title.textColor = [UIColor blackColor];
+    title.textColor = [ILTheme textColor];
     title.text = shelf.title;
     [v addSubview:title];
     if (hasStrap) {

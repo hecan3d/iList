@@ -1,6 +1,7 @@
 #import "InnerTube.h"
 #import "Log.h"
 #import <CommonCrypto/CommonDigest.h>
+#import "Localization.h"
 
 NSString *const ILAuthChangedNotification = @"ILAuthChangedNotification";
 NSString *const ILLikesChangedNotification = @"ILLikesChangedNotification";
@@ -242,7 +243,7 @@ static BOOL ILIsNoiseToken(NSString *t) {
                 [s runWithVisitor:(v.length > 20 ? v : visitor) index:0];
             }];
         } else {
-            NSString *msg = self.lastReason.length ? self.lastReason : @"Не удалось получить поток";
+            NSString *msg = self.lastReason.length ? self.lastReason : ILTR(@"Не удалось получить поток");
             [self finishURL:nil userAgent:nil error:[NSError errorWithDomain:@"iList" code:31 userInfo:@{NSLocalizedDescriptionKey: msg}]];
         }
         return;
@@ -276,7 +277,7 @@ static BOOL ILIsNoiseToken(NSString *t) {
                 [s finishURL:[NSURL URLWithString:bestURL] userAgent:c[@"ua"] error:nil];
                 return;
             }
-            s.lastReason = @"Поток без прямой аудиоссылки";
+            s.lastReason = ILTR(@"Поток без прямой аудиоссылки");
             [s runWithVisitor:visitor index:idx + 1];
             return;
         }
@@ -403,7 +404,7 @@ static BOOL ILIsNoiseToken(NSString *t) {
                        completion:(void (^)(id json, NSInteger status, NSError *error))completion {
     NSURL *url = [NSURL URLWithString:urlString];
     if (!url) {
-        if (completion) completion(nil, 0, [NSError errorWithDomain:@"iList" code:1 userInfo:@{NSLocalizedDescriptionKey: @"Некорректный адрес"}]);
+        if (completion) completion(nil, 0, [NSError errorWithDomain:@"iList" code:1 userInfo:@{NSLocalizedDescriptionKey: ILTR(@"Некорректный адрес")}]);
         return nil;
     }
     NSMutableURLRequest *req = [NSMutableURLRequest requestWithURL:url];
@@ -427,13 +428,13 @@ static BOOL ILIsNoiseToken(NSString *t) {
             if (err.code == NSURLErrorCancelled) return;
             outErr = err;
         } else if (status < 200 || status >= 300) {
-            NSString *msg = [NSString stringWithFormat:@"Ошибка сервера (HTTP %ld)", (long)status];
-            if (status == 401 || status == 403) msg = @"Сессия аккаунта истекла. Войдите заново.";
+            NSString *msg = [NSString stringWithFormat:ILTR(@"Ошибка сервера (HTTP %ld)"), (long)status];
+            if (status == 401 || status == 403) msg = ILTR(@"Сессия аккаунта истекла. Войдите заново.");
             NSString *bodyText = d.length ? [[NSString alloc] initWithData:[d subdataWithRange:NSMakeRange(0, MIN(d.length, (NSUInteger)400))] encoding:NSUTF8StringEncoding] : @"";
             ILLog(@"http: %@ -> %ld body=%@", urlString, (long)status, bodyText);
             outErr = [NSError errorWithDomain:@"iList" code:status userInfo:@{NSLocalizedDescriptionKey: msg}];
         } else if (!json) {
-            outErr = [NSError errorWithDomain:@"iList" code:2 userInfo:@{NSLocalizedDescriptionKey: @"Пустой ответ сервера"}];
+            outErr = [NSError errorWithDomain:@"iList" code:2 userInfo:@{NSLocalizedDescriptionKey: ILTR(@"Пустой ответ сервера")}];
         }
         dispatch_async(dispatch_get_main_queue(), ^{
             if (completion) completion(json, status, outErr);
@@ -455,7 +456,7 @@ static BOOL ILIsNoiseToken(NSString *t) {
                       completion:(void (^)(id json, NSInteger status, NSError *error))completion {
     NSURL *url = [NSURL URLWithString:urlString];
     if (!url) {
-        if (completion) completion(nil, 0, [NSError errorWithDomain:@"iList" code:1 userInfo:@{NSLocalizedDescriptionKey: @"Некорректный адрес"}]);
+        if (completion) completion(nil, 0, [NSError errorWithDomain:@"iList" code:1 userInfo:@{NSLocalizedDescriptionKey: ILTR(@"Некорректный адрес")}]);
         return nil;
     }
     NSMutableURLRequest *req = [NSMutableURLRequest requestWithURL:url];
@@ -469,7 +470,7 @@ static BOOL ILIsNoiseToken(NSString *t) {
             if (err.code == NSURLErrorCancelled) return;
             outErr = err;
         } else if (status < 200 || status >= 300) {
-            outErr = [NSError errorWithDomain:@"iList" code:status userInfo:@{NSLocalizedDescriptionKey: [NSString stringWithFormat:@"Ошибка сервера (HTTP %ld)", (long)status]}];
+            outErr = [NSError errorWithDomain:@"iList" code:status userInfo:@{NSLocalizedDescriptionKey: [NSString stringWithFormat:ILTR(@"Ошибка сервера (HTTP %ld)"), (long)status]}];
         }
         dispatch_async(dispatch_get_main_queue(), ^{ if (completion) completion(json, status, outErr); });
     }];
@@ -683,7 +684,7 @@ static BOOL ILIsNoiseToken(NSString *t) {
     NSString *cookieClean = [cookie stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
     NSString *sapisid = [self extractSapisidFromCookie:cookieClean];
     if (cookieClean.length == 0 || sapisid.length == 0) {
-        if (completion) completion(nil, [NSError errorWithDomain:@"iList" code:10 userInfo:@{NSLocalizedDescriptionKey: @"В cookie нет данных авторизации"}]);
+        if (completion) completion(nil, [NSError errorWithDomain:@"iList" code:10 userInfo:@{NSLocalizedDescriptionKey: ILTR(@"В cookie нет данных авторизации")}]);
         return;
     }
     self.cookie = cookieClean;
@@ -709,7 +710,7 @@ static BOOL ILIsNoiseToken(NSString *t) {
             // rollback
             self.cookie = @""; self.sapisid = @""; self.dataSyncId = @"";
             [self savePrefs];
-            NSError *e = error ?: [NSError errorWithDomain:@"iList" code:11 userInfo:@{NSLocalizedDescriptionKey: @"Не удалось проверить вход в аккаунт"}];
+            NSError *e = error ?: [NSError errorWithDomain:@"iList" code:11 userInfo:@{NSLocalizedDescriptionKey: ILTR(@"Не удалось проверить вход в аккаунт")}];
             if (completion) completion(nil, e);
         }
     }];
@@ -717,7 +718,7 @@ static BOOL ILIsNoiseToken(NSString *t) {
 
 - (void)fetchAccountInfoWithCompletion:(void (^)(ILAccountInfo *info, NSError *error))completion {
     if (!self.isLoggedIn) {
-        if (completion) completion(nil, [NSError errorWithDomain:@"iList" code:401 userInfo:@{NSLocalizedDescriptionKey: @"Вход не выполнен"}]);
+        if (completion) completion(nil, [NSError errorWithDomain:@"iList" code:401 userInfo:@{NSLocalizedDescriptionKey: ILTR(@"Вход не выполнен")}]);
         return;
     }
     NSDictionary *body = @{@"context": [self webContextAuth:YES]};
@@ -726,7 +727,7 @@ static BOOL ILIsNoiseToken(NSString *t) {
         ILAccountInfo *info = [ILAccountInfo new];
         [self parseAccountMenu:json intoInfo:info];
         if (info.name.length == 0) {
-            if (completion) completion(nil, [NSError errorWithDomain:@"iList" code:12 userInfo:@{NSLocalizedDescriptionKey: @"Аккаунт не найден в ответе"}]);
+            if (completion) completion(nil, [NSError errorWithDomain:@"iList" code:12 userInfo:@{NSLocalizedDescriptionKey: ILTR(@"Аккаунт не найден в ответе")}]);
             return;
         }
         if (completion) completion(info, nil);
@@ -748,15 +749,16 @@ static BOOL ILIsNoiseToken(NSString *t) {
 #pragma mark - Home
 
 - (NSString *)russianChipTitle:(NSString *)title {
+    if (ILLanguageIsEnglish()) return title ?: @"";
     static NSDictionary *map;
     static dispatch_once_t once;
     dispatch_once(&once, ^{
-        map = @{@"energize": @"Заряд энергии", @"relax": @"Релакс", @"feel good": @"Хорошее настроение",
-                @"workout": @"Тренировка", @"commute": @"В дороге", @"party": @"Вечеринка",
-                @"focus": @"Концентрация", @"sad": @"Грусть", @"romance": @"Романтика", @"sleep": @"Сон",
-                @"all hits": @"Хиты", @"quick picks": @"Быстрый выбор", @"listen again": @"Слушать снова",
-                @"forgot songs": @"Забытые песни", @"replay": @"Повторить", @"mixed for you": @"Миксы для вас",
-                @"moods & genres": @"Настроения и жанры", @"new releases": @"Новинки", @"charts": @"Чарты"};
+        map = @{@"energize": ILTR(@"Заряд энергии"), @"relax": ILTR(@"Релакс"), @"feel good": ILTR(@"Хорошее настроение"),
+                @"workout": ILTR(@"Тренировка"), @"commute": ILTR(@"В дороге"), @"party": ILTR(@"Вечеринка"),
+                @"focus": ILTR(@"Концентрация"), @"sad": ILTR(@"Грусть"), @"romance": ILTR(@"Романтика"), @"sleep": ILTR(@"Сон"),
+                @"all hits": ILTR(@"Хиты"), @"quick picks": ILTR(@"Быстрый выбор"), @"listen again": ILTR(@"Слушать снова"),
+                @"forgot songs": ILTR(@"Забытые песни"), @"replay": ILTR(@"Повторить"), @"mixed for you": ILTR(@"Миксы для вас"),
+                @"moods & genres": ILTR(@"Настроения и жанры"), @"new releases": ILTR(@"Новинки"), @"charts": ILTR(@"Чарты")};
     });
     NSString *v = map[title.lowercaseString];
     return v ?: title;
@@ -881,7 +883,7 @@ static BOOL ILIsNoiseToken(NSString *t) {
                 }
                 if (items.count == 0) continue;
                 ILHomeShelf *s = [ILHomeShelf new];
-                s.title = [self russianChipTitle:title ?: @"Для вас"];
+                s.title = [self russianChipTitle:title ?: ILTR(@"Для вас")];
                 s.strapline = strapline ?: @"";
                 s.items = items;
                 [shelves addObject:s];
@@ -945,7 +947,7 @@ static BOOL ILIsNoiseToken(NSString *t) {
 
 - (void)fetchArtist:(NSString *)browseId completion:(void (^)(ILArtistPage *page, NSError *error))completion {
     if (browseId.length == 0) {
-        if (completion) completion(nil, [NSError errorWithDomain:@"iList" code:40 userInfo:@{NSLocalizedDescriptionKey: @"Неверный исполнитель"}]);
+        if (completion) completion(nil, [NSError errorWithDomain:@"iList" code:40 userInfo:@{NSLocalizedDescriptionKey: ILTR(@"Неверный исполнитель")}]);
         return;
     }
     BOOL auth = self.isLoggedIn;
@@ -994,7 +996,7 @@ static BOOL ILIsNoiseToken(NSString *t) {
                 }
                 if (items.count == 0) continue;
                 ILHomeShelf *s = [ILHomeShelf new];
-                s.title = [self russianChipTitle:title ?: @"Ещё"];
+                s.title = [self russianChipTitle:title ?: ILTR(@"Ещё")];
                 s.strapline = @"";
                 s.items = items;
                 [outShelves addObject:s];
@@ -1007,7 +1009,7 @@ static BOOL ILIsNoiseToken(NSString *t) {
 
 - (void)fetchRadioForVideo:(NSString *)videoId completion:(void (^)(NSArray<ILTrack *> *tracks, NSError *error))completion {
     if (videoId.length != 11) {
-        if (completion) completion(nil, [NSError errorWithDomain:@"iList" code:41 userInfo:@{NSLocalizedDescriptionKey: @"Неверный трек"}]);
+        if (completion) completion(nil, [NSError errorWithDomain:@"iList" code:41 userInfo:@{NSLocalizedDescriptionKey: ILTR(@"Неверный трек")}]);
         return;
     }
     BOOL auth = self.isLoggedIn;
@@ -1050,7 +1052,7 @@ static BOOL ILIsNoiseToken(NSString *t) {
                     [tracks addObject:t];
                 }
             }
-            if (completion) completion(tracks, tracks.count ? nil : [NSError errorWithDomain:@"iList" code:42 userInfo:@{NSLocalizedDescriptionKey: @"Радио недоступно"}]);
+            if (completion) completion(tracks, tracks.count ? nil : [NSError errorWithDomain:@"iList" code:42 userInfo:@{NSLocalizedDescriptionKey: ILTR(@"Радио недоступно")}]);
         }];
     }];
 }
@@ -1065,7 +1067,7 @@ static BOOL ILIsNoiseToken(NSString *t) {
     [self getURL:url headers:@{@"User-Agent": @"iList/0.1 (iOS 12 music client)"} completion:^(id json, NSInteger status, NSError *error) {
         if (error) { if (completion) completion(nil, error); return; }
         if (![json isKindOfClass:[NSArray class]] || [json count] == 0) {
-            if (completion) completion(nil, [NSError errorWithDomain:@"iList" code:43 userInfo:@{NSLocalizedDescriptionKey: @"Текст не найден"}]);
+            if (completion) completion(nil, [NSError errorWithDomain:@"iList" code:43 userInfo:@{NSLocalizedDescriptionKey: ILTR(@"Текст не найден")}]);
             return;
         }
         NSDictionary *best = nil;
@@ -1088,7 +1090,7 @@ static BOOL ILIsNoiseToken(NSString *t) {
             if (score > bestScore) { bestScore = score; best = r; }
         }
         if (best) { if (completion) completion(best, nil); }
-        else if (completion) completion(nil, [NSError errorWithDomain:@"iList" code:43 userInfo:@{NSLocalizedDescriptionKey: @"Текст не найден"}]);
+        else if (completion) completion(nil, [NSError errorWithDomain:@"iList" code:43 userInfo:@{NSLocalizedDescriptionKey: ILTR(@"Текст не найден")}]);
     }];
 }
 
@@ -1113,7 +1115,7 @@ static BOOL ILIsNoiseToken(NSString *t) {
         return;
     }
     ILPlaylist *liked = [ILPlaylist new];
-    liked.browseId = @"VLLM"; liked.playlistId = @"LM"; liked.title = @"Мне нравится"; liked.isLiked = YES;
+    liked.browseId = @"VLLM"; liked.playlistId = @"LM"; liked.title = ILTR(@"Мне нравится"); liked.isLiked = YES;
     [self browsePlaylist:liked completion:^(ILPlaylist *full, NSArray<ILTrack *> *tracks, NSError *error) {
         if (!error && tracks) {
             NSMutableSet *set = [self likedSet];
@@ -1128,11 +1130,11 @@ static BOOL ILIsNoiseToken(NSString *t) {
 
 - (void)setLiked:(BOOL)liked forVideo:(NSString *)videoId completion:(void (^)(NSError *error))completion {
     if (!self.isLoggedIn) {
-        if (completion) completion([NSError errorWithDomain:@"iList" code:401 userInfo:@{NSLocalizedDescriptionKey: @"Войдите в аккаунт, чтобы ставить лайки"}]);
+        if (completion) completion([NSError errorWithDomain:@"iList" code:401 userInfo:@{NSLocalizedDescriptionKey: ILTR(@"Войдите в аккаунт, чтобы ставить лайки")}]);
         return;
     }
     if (videoId.length != 11) {
-        if (completion) completion([NSError errorWithDomain:@"iList" code:44 userInfo:@{NSLocalizedDescriptionKey: @"Неверный трек"}]);
+        if (completion) completion([NSError errorWithDomain:@"iList" code:44 userInfo:@{NSLocalizedDescriptionKey: ILTR(@"Неверный трек")}]);
         return;
     }
     NSString *endpoint = liked ? @"like/like" : @"like/removelike";
@@ -1152,7 +1154,7 @@ static BOOL ILIsNoiseToken(NSString *t) {
 - (void)createPlaylistWithTitle:(NSString *)title videoIds:(NSArray<NSString *> *)videoIds
                      completion:(void (^)(ILPlaylist *playlist, NSError *error))completion {
     if (!self.isLoggedIn) {
-        if (completion) completion(nil, [NSError errorWithDomain:@"iList" code:401 userInfo:@{NSLocalizedDescriptionKey: @"Войдите в аккаунт"}]);
+        if (completion) completion(nil, [NSError errorWithDomain:@"iList" code:401 userInfo:@{NSLocalizedDescriptionKey: ILTR(@"Войдите в аккаунт")}]);
         return;
     }
     NSMutableDictionary *body = [NSMutableDictionary dictionaryWithDictionary:@{@"context": [self webContextAuth:YES], @"title": title ?: @"", @"privacyStatus": @"PRIVATE"}];
@@ -1167,7 +1169,7 @@ static BOOL ILIsNoiseToken(NSString *t) {
             if ([found isKindOfClass:[NSString class]]) pid = (NSString *)found;
         }
         if (pid.length == 0) {
-            if (completion) completion(nil, [NSError errorWithDomain:@"iList" code:45 userInfo:@{NSLocalizedDescriptionKey: @"Плейлист создан, но id не получен"}]);
+            if (completion) completion(nil, [NSError errorWithDomain:@"iList" code:45 userInfo:@{NSLocalizedDescriptionKey: ILTR(@"Плейлист создан, но id не получен")}]);
             return;
         }
         ILPlaylist *p = [ILPlaylist new];
@@ -1182,7 +1184,7 @@ static BOOL ILIsNoiseToken(NSString *t) {
 
 - (void)editPlaylist:(ILPlaylist *)playlist actions:(NSArray *)actions completion:(void (^)(NSError *error))completion {
     if (!self.isLoggedIn) {
-        if (completion) completion([NSError errorWithDomain:@"iList" code:401 userInfo:@{NSLocalizedDescriptionKey: @"Войдите в аккаунт"}]);
+        if (completion) completion([NSError errorWithDomain:@"iList" code:401 userInfo:@{NSLocalizedDescriptionKey: ILTR(@"Войдите в аккаунт")}]);
         return;
     }
     NSString *pid = playlist.playlistId;
@@ -1196,7 +1198,7 @@ static BOOL ILIsNoiseToken(NSString *t) {
 
 - (void)addVideo:(NSString *)videoId toPlaylist:(ILPlaylist *)playlist completion:(void (^)(NSError *error))completion {
     if (videoId.length != 11) {
-        if (completion) completion([NSError errorWithDomain:@"iList" code:44 userInfo:@{NSLocalizedDescriptionKey: @"Неверный трек"}]);
+        if (completion) completion([NSError errorWithDomain:@"iList" code:44 userInfo:@{NSLocalizedDescriptionKey: ILTR(@"Неверный трек")}]);
         return;
     }
     [self editPlaylist:playlist actions:@[@{@"action": @"ACTION_ADD_VIDEO", @"addedVideoId": videoId}] completion:completion];
@@ -1204,7 +1206,7 @@ static BOOL ILIsNoiseToken(NSString *t) {
 
 - (void)removeTrack:(ILTrack *)track fromPlaylist:(ILPlaylist *)playlist completion:(void (^)(NSError *error))completion {
     if (track.setVideoId.length == 0) {
-        if (completion) completion([NSError errorWithDomain:@"iList" code:46 userInfo:@{NSLocalizedDescriptionKey: @"Не удалось определить позицию трека в плейлисте"}]);
+        if (completion) completion([NSError errorWithDomain:@"iList" code:46 userInfo:@{NSLocalizedDescriptionKey: ILTR(@"Не удалось определить позицию трека в плейлисте")}]);
         return;
     }
     NSDictionary *act = @{@"action": @"ACTION_REMOVE_VIDEO", @"setVideoId": track.setVideoId, @"removedVideoId": track.videoId ?: @""};
@@ -1217,7 +1219,7 @@ static BOOL ILIsNoiseToken(NSString *t) {
 
 - (void)deletePlaylist:(ILPlaylist *)playlist completion:(void (^)(NSError *error))completion {
     if (!self.isLoggedIn) {
-        if (completion) completion([NSError errorWithDomain:@"iList" code:401 userInfo:@{NSLocalizedDescriptionKey: @"Войдите в аккаунт"}]);
+        if (completion) completion([NSError errorWithDomain:@"iList" code:401 userInfo:@{NSLocalizedDescriptionKey: ILTR(@"Войдите в аккаунт")}]);
         return;
     }
     NSString *pid = playlist.playlistId;
@@ -1253,7 +1255,7 @@ static BOOL ILIsNoiseToken(NSString *t) {
 
 - (void)fetchUserPlaylistsWithCompletion:(void (^)(NSArray<ILPlaylist *> *playlists, NSError *error))completion {
     if (!self.isLoggedIn) {
-        if (completion) completion(nil, [NSError errorWithDomain:@"iList" code:401 userInfo:@{NSLocalizedDescriptionKey: @"Войдите в аккаунт"}]);
+        if (completion) completion(nil, [NSError errorWithDomain:@"iList" code:401 userInfo:@{NSLocalizedDescriptionKey: ILTR(@"Войдите в аккаунт")}]);
         return;
     }
     [self ensureVisitorWithCompletion:^(NSString *visitor) {
@@ -1262,7 +1264,7 @@ static BOOL ILIsNoiseToken(NSString *t) {
             if (err) { if (completion) completion(nil, err); return; }
             NSMutableArray *list = [NSMutableArray array];
             ILPlaylist *liked = [ILPlaylist new];
-            liked.browseId = @"VLLM"; liked.playlistId = @"LM"; liked.title = @"Мне нравится";
+            liked.browseId = @"VLLM"; liked.playlistId = @"LM"; liked.title = ILTR(@"Мне нравится");
             liked.author = self.accountName ?: @""; liked.isLiked = YES;
             [list addObject:liked];
             NSMutableSet *seen = [NSMutableSet setWithObject:@"VLLM"];
@@ -1366,7 +1368,7 @@ static BOOL ILIsNoiseToken(NSString *t) {
 
 - (void)browsePlaylist:(ILPlaylist *)playlist completion:(void (^)(ILPlaylist *full, NSArray<ILTrack *> *tracks, NSError *error))completion {
     if (!playlist.browseId.length) {
-        if (completion) completion(nil, nil, [NSError errorWithDomain:@"iList" code:20 userInfo:@{NSLocalizedDescriptionKey: @"Неверный плейлист"}]);
+        if (completion) completion(nil, nil, [NSError errorWithDomain:@"iList" code:20 userInfo:@{NSLocalizedDescriptionKey: ILTR(@"Неверный плейлист")}]);
         return;
     }
     BOOL auth = self.isLoggedIn;
@@ -1402,7 +1404,7 @@ static BOOL ILIsNoiseToken(NSString *t) {
                     }
                 }
             }
-            if (playlist.isLiked) { full.title = @"Мне нравится"; full.author = self.accountName ?: @""; }
+            if (playlist.isLiked) { full.title = ILTR(@"Мне нравится"); full.author = self.accountName ?: @""; }
             NSString *token = nil;
             NSMutableArray<ILTrack *> *all = [NSMutableArray arrayWithArray:[self tracksFromPlaylistPage:json nextToken:&token]];
             ILLog(@"playlist: %@ first page tracks=%lu next=%d", playlist.browseId, (unsigned long)all.count, token.length > 0);
@@ -1486,7 +1488,7 @@ static BOOL ILIsNoiseToken(NSString *t) {
 
 - (void)resolveAudioForVideo:(NSString *)videoId completion:(void (^)(NSURL *url, NSString *userAgent, NSError *error))completion {
     if (videoId.length != 11) {
-        if (completion) completion(nil, nil, [NSError errorWithDomain:@"iList" code:30 userInfo:@{NSLocalizedDescriptionKey: @"Неверный идентификатор трека"}]);
+        if (completion) completion(nil, nil, [NSError errorWithDomain:@"iList" code:30 userInfo:@{NSLocalizedDescriptionKey: ILTR(@"Неверный идентификатор трека")}]);
         return;
     }
     NSURL *cached = nil; NSString *cachedUA = nil;
@@ -1506,7 +1508,7 @@ static BOOL ILIsNoiseToken(NSString *t) {
                 self.playerVisitor = v;
                 [task runWithVisitor:v index:0];
             } else if (completion) {
-                completion(nil, nil, [NSError errorWithDomain:@"iList" code:32 userInfo:@{NSLocalizedDescriptionKey: @"Нет доступа к YouTube (visitorData)"}]);
+                completion(nil, nil, [NSError errorWithDomain:@"iList" code:32 userInfo:@{NSLocalizedDescriptionKey: ILTR(@"Нет доступа к YouTube (visitorData)")}]);
             }
         }];
     }

@@ -7,6 +7,7 @@
 #import <AVFoundation/AVFoundation.h>
 #import <MediaPlayer/MediaPlayer.h>
 #import <UIKit/UIKit.h>
+#import "Localization.h"
 
 NSString *const ILPlayerStateChangedNotification = @"ILPlayerStateChangedNotification";
 NSString *const ILPlayerProgressNotification = @"ILPlayerProgressNotification";
@@ -318,10 +319,10 @@ static void ILFixM4ADuration(NSString *path) {
     }
     _loading = NO;
     _playing = NO;
-    self.lastError = @"Ошибка воспроизведения";
+    self.lastError = ILTR(@"Ошибка воспроизведения");
     ILLog(@"player: playback failed for %@: %@", track.videoId, self.lastError);
     [self notifyState];
-    [[NSNotificationCenter defaultCenter] postNotificationName:ILPlayerErrorNotification object:nil userInfo:@{@"message": @"Ошибка воспроизведения"}];
+    [[NSNotificationCenter defaultCenter] postNotificationName:ILPlayerErrorNotification object:nil userInfo:@{@"message": ILTR(@"Ошибка воспроизведения")}];
 }
 
 #pragma mark - State
@@ -570,7 +571,7 @@ static void ILFixM4ADuration(NSString *path) {
                 if ([j isKindOfClass:[NSDictionary class]]) t = [ILTrack fromDict:j];
             }
             if (!t) t = [[ILStats shared] trackMetaForVideo:vid];
-            if (!t) t = [ILTrack trackWithVideoId:vid title:[NSString stringWithFormat:@"Трек %@", vid] artist:@"Кэш" duration:0];
+            if (!t) t = [ILTrack trackWithVideoId:vid title:[NSString stringWithFormat:ILTR(@"Трек %@"), vid] artist:ILTR(@"Кэш") duration:0];
             [out addObject:t];
         }
     }
@@ -618,7 +619,7 @@ static void ILFixM4ADuration(NSString *path) {
 
 - (void)downloadTrack:(ILTrack *)track completion:(void (^)(BOOL ok, NSError *error))completion {
     if (!track || track.videoId.length != 11) {
-        if (completion) completion(NO, [NSError errorWithDomain:@"iList" code:44 userInfo:@{NSLocalizedDescriptionKey: @"Неверный трек"}]);
+        if (completion) completion(NO, [NSError errorWithDomain:@"iList" code:44 userInfo:@{NSLocalizedDescriptionKey: ILTR(@"Неверный трек")}]);
         return;
     }
     NSString *vid = track.videoId;
@@ -656,11 +657,11 @@ static void ILFixM4ADuration(NSString *path) {
                     NSData *meta = [NSJSONSerialization dataWithJSONObject:[track toDict] options:0 error:NULL];
                     if (meta) [meta writeToFile:[self downloadedMetaPathForVideo:vid] atomically:YES];
                 } else {
-                    outErr = [NSError errorWithDomain:@"iList" code:47 userInfo:@{NSLocalizedDescriptionKey: @"Не удалось сохранить файл"}];
+                    outErr = [NSError errorWithDomain:@"iList" code:47 userInfo:@{NSLocalizedDescriptionKey: ILTR(@"Не удалось сохранить файл")}];
                 }
             } else {
                 NSInteger code = status > 0 ? status : 48;
-                outErr = err ?: [NSError errorWithDomain:@"iList" code:code userInfo:@{NSLocalizedDescriptionKey: [NSString stringWithFormat:@"Ошибка загрузки (HTTP %ld)", (long)status]}];
+                outErr = err ?: [NSError errorWithDomain:@"iList" code:code userInfo:@{NSLocalizedDescriptionKey: [NSString stringWithFormat:ILTR(@"Ошибка загрузки (HTTP %ld)"), (long)status]}];
             }
             dispatch_async(dispatch_get_main_queue(), ^{
                 if (ok) [[NSNotificationCenter defaultCenter] postNotificationName:ILDownloadsChangedNotification object:nil];
@@ -762,7 +763,7 @@ static void ILFixM4ADuration(NSString *path) {
         if (!url) {
             self->_loading = NO;
             self->_playing = NO;
-            self.lastError = error.localizedDescription ?: @"Не удалось открыть поток";
+            self.lastError = error.localizedDescription ?: ILTR(@"Не удалось открыть поток");
             ILLog(@"player: resolve failed %@: %@", track.videoId, self.lastError);
             [self notifyState];
             [self updateNowPlaying];

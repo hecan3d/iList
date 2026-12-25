@@ -1,6 +1,14 @@
 #import <UIKit/UIKit.h>
 
+extern NSString *const ILThemeChangedNotification;
+
 @interface ILTheme : NSObject
++ (BOOL)darkMode;
++ (void)setDarkMode:(BOOL)dark;
++ (NSInteger)accentIndex;
++ (void)setAccentIndex:(NSInteger)index;
++ (NSArray<NSString *> *)accentNames;
+
 + (UIColor *)accentColor;
 + (UIColor *)background;
 + (UIColor *)cellBackground;
@@ -8,6 +16,11 @@
 + (UIColor *)groupedBackground;
 + (UIColor *)secondaryText;
 + (UIColor *)separatorColor;
++ (UIColor *)chipBackgroundColor;
++ (UIColor *)sliderTrackColor;
++ (UIColor *)placeholderBackgroundColor;
++ (void)applyAppearance;
+
 + (UIFont *)titleFont;
 + (UIFont *)boldFont:(CGFloat)size;
 + (UIFont *)regularFont:(CGFloat)size;

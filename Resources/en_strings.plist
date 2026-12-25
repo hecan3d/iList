@@ -1,0 +1,474 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>%.0f КБ</key>
+	<string>%.0f KB</string>
+	<key>%.1f МБ</key>
+	<string>%.1f MB</string>
+	<key>%.2f ГБ</key>
+	<string>%.2f GB</string>
+	<key>%@ Потяните вниз, чтобы повторить.</key>
+	<string>%@ Pull down to retry.</string>
+	<key>%@\nПотяните вниз, чтобы повторить.</key>
+	<string>%@\nPull down to retry.</string>
+	<key>%ld мин</key>
+	<string>%ld min</string>
+	<key>%ld прослушиваний · %ld треков</key>
+	<string>%ld plays · %ld tracks</string>
+	<key>%ld сек</key>
+	<string>%ld sec</string>
+	<key>%ld ч %02ld мин</key>
+	<string>%ld h %02ld min</string>
+	<key>%ldс</key>
+	<string>%lds</string>
+	<key>%llu Б</key>
+	<string>%llu B</string>
+	<key>Last.fm подключён: %@</key>
+	<string>Last.fm connected: %@</string>
+	<key>ListenBrainz отключён</key>
+	<string>ListenBrainz disconnected</string>
+	<key>ListenBrainz подключён</key>
+	<string>ListenBrainz connected</string>
+	<key>iList 0.1.0 — лёгкий клиент YouTube Music для iOS 12.</key>
+	<string>iList 0.1.0 — a lightweight YouTube Music client for iOS 12.</string>
+	<key>Аккаунт</key>
+	<string>Account</string>
+	<key>Аккаунт не найден в ответе</key>
+	<string>Account not found in response</string>
+	<key>Аккаунт: %@</key>
+	<string>Account: %@</string>
+	<key>Акцентный цвет</key>
+	<string>Accent color</string>
+	<key>Альбом</key>
+	<string>Album</string>
+	<key>Альбомы</key>
+	<string>Albums</string>
+	<key>Артисты, песни, альбомы</key>
+	<string>Artists, songs, albums</string>
+	<key>Библиотека</key>
+	<string>Library</string>
+	<key>Быстрый выбор</key>
+	<string>Quick picks</string>
+	<key>В cookie нет данных авторизации</key>
+	<string>No auth data in cookies</string>
+	<key>В дороге</key>
+	<string>Commute</string>
+	<key>В очередь</key>
+	<string>Add to queue</string>
+	<key>В плейлисте нет треков</key>
+	<string>No tracks in this playlist</string>
+	<key>Вечеринка</key>
+	<string>Party</string>
+	<key>Войдите в аккаунт</key>
+	<string>Sign in</string>
+	<key>Войдите в аккаунт Google</key>
+	<string>Sign in with Google</string>
+	<key>Войдите в аккаунт Google, чтобы видеть свои плейлисты и «Мне нравится».</key>
+	<string>Sign in with Google to see your playlists and Liked Music.</string>
+	<key>Войдите в аккаунт, чтобы ставить лайки</key>
+	<string>Sign in to like songs</string>
+	<key>Войти в аккаунт Google</key>
+	<string>Sign in with Google</string>
+	<key>Время прослушивания</key>
+	<string>Listening time</string>
+	<key>Вставьте токен из настроек ListenBrainz (listenbrainz.org/settings)</key>
+	<string>Paste the token from ListenBrainz settings (listenbrainz.org/settings)</string>
+	<key>Вход в Last.fm не подтверждён</key>
+	<string>Last.fm sign-in not confirmed</string>
+	<key>Вход в аккаунт</key>
+	<string>Sign in</string>
+	<key>Вход не выполнен</key>
+	<string>Not signed in</string>
+	<key>Входим в аккаунт…</key>
+	<string>Signing in…</string>
+	<key>Вы вошли в аккаунт</key>
+	<string>Signed in</string>
+	<key>Вы ещё ничего не слушали\nСыгранные треки появятся здесь.</key>
+	<string>Nothing played yet\nPlayed tracks will show up here.</string>
+	<key>Выйти</key>
+	<string>Sign out</string>
+	<key>Выйти из аккаунта</key>
+	<string>Sign out</string>
+	<key>Выйти из аккаунта?</key>
+	<string>Sign out?</string>
+	<key>Выключить таймер</key>
+	<string>Turn timer off</string>
+	<key>Главная</key>
+	<string>Home</string>
+	<key>Год</key>
+	<string>Year</string>
+	<key>Готово</key>
+	<string>Done</string>
+	<key>Грусть</key>
+	<string>Sad</string>
+	<key>Длительность</key>
+	<string>Duration</string>
+	<key>Для вас</key>
+	<string>For you</string>
+	<key>Добавить в плейлист</key>
+	<string>Add to playlist</string>
+	<key>Добавить в плейлист…</key>
+	<string>Add to playlist…</string>
+	<key>Добавлено в «%@»</key>
+	<string>Added to “%@”</string>
+	<key>Добавлено в «Мне нравится»</key>
+	<string>Added to Liked Music</string>
+	<key>Добавлено в очередь</key>
+	<string>Added to queue</string>
+	<key>Добавляем…</key>
+	<string>Adding…</string>
+	<key>Ещё</key>
+	<string>More</string>
+	<key>Забытые песни</key>
+	<string>Forgot songs</string>
+	<key>Загружаем плейлисты…</key>
+	<string>Loading playlists…</string>
+	<key>Загружаем текст…</key>
+	<string>Loading lyrics…</string>
+	<key>Загрузка плейлистов…</key>
+	<string>Loading playlists…</string>
+	<key>Загрузка треков…</key>
+	<string>Loading tracks…</string>
+	<key>Загрузка…</key>
+	<string>Loading…</string>
+	<key>Запускаем радио…</key>
+	<string>Starting radio…</string>
+	<key>Заряд энергии</key>
+	<string>Energize</string>
+	<key>Зелёный</key>
+	<string>Green</string>
+	<key>Играет следующим</key>
+	<string>Playing next</string>
+	<key>Играть следующим</key>
+	<string>Play next</string>
+	<key>Исполнители</key>
+	<string>Artists</string>
+	<key>Исполнитель</key>
+	<string>Artist</string>
+	<key>История очищена</key>
+	<string>History cleared</string>
+	<key>История поиска</key>
+	<string>Search history</string>
+	<key>Концентрация</key>
+	<string>Focus</string>
+	<key>Красный</key>
+	<string>Red</string>
+	<key>Кэш</key>
+	<string>Cache</string>
+	<key>Кэш и загрузки</key>
+	<string>Cache &amp; downloads</string>
+	<key>Кэш очищен</key>
+	<string>Cache cleared</string>
+	<key>Кэш пуст\nСыгранные треки сохраняются здесь, чтобы играть их без интернета.</key>
+	<string>Cache is empty\nPlayed tracks are saved here so you can listen offline.</string>
+	<key>Лайки сохраняются в «Мне нравится» YouTube Music — войдите во вкладке «Аккаунт».</key>
+	<string>Likes are saved to Liked Music in YouTube Music — sign in on the Account tab.</string>
+	<key>Медиатека</key>
+	<string>Library</string>
+	<key>Миксы для вас</key>
+	<string>Mixed for you</string>
+	<key>Мне нравится</key>
+	<string>Liked Music</string>
+	<key>Название</key>
+	<string>Title</string>
+	<key>Найдите свою музыку\nПоиск по каталогу YouTube Music</key>
+	<string>Find your music\nSearch the YouTube Music catalog</string>
+	<key>Настроения и жанры</key>
+	<string>Moods &amp; genres</string>
+	<key>Настройки</key>
+	<string>Settings</string>
+	<key>Не подключён</key>
+	<string>Not connected</string>
+	<key>Не получилось получить данные авторизации. Попробуйте войти ещё раз.</key>
+	<string>Could not get the sign-in data. Please try again.</string>
+	<key>Не удалось</key>
+	<string>Failed</string>
+	<key>Не удалось войти</key>
+	<string>Sign-in failed</string>
+	<key>Не удалось войти в Last.fm</key>
+	<string>Last.fm sign-in failed</string>
+	<key>Не удалось добавить</key>
+	<string>Could not add</string>
+	<key>Не удалось загрузить страницу</key>
+	<string>Could not load the page</string>
+	<key>Не удалось определить позицию трека в плейлисте</key>
+	<string>Could not find the track's position in the playlist</string>
+	<key>Не удалось открыть поток</key>
+	<string>Could not open the stream</string>
+	<key>Не удалось переименовать</key>
+	<string>Could not rename</string>
+	<key>Не удалось получить плейлисты</key>
+	<string>Could not load playlists</string>
+	<key>Не удалось получить поток</key>
+	<string>Could not get the stream</string>
+	<key>Не удалось получить список треков</key>
+	<string>Could not get track list</string>
+	<key>Не удалось получить токен Last.fm</key>
+	<string>Could not get Last.fm token</string>
+	<key>Не удалось поставить лайк</key>
+	<string>Could not like the track</string>
+	<key>Не удалось проверить вход в аккаунт</key>
+	<string>Could not verify sign-in</string>
+	<key>Не удалось создать плейлист</key>
+	<string>Could not create playlist</string>
+	<key>Не удалось сохранить файл</key>
+	<string>Could not save the file</string>
+	<key>Не удалось убрать трек</key>
+	<string>Could not remove the track</string>
+	<key>Не удалось удалить</key>
+	<string>Could not delete</string>
+	<key>Неверный идентификатор трека</key>
+	<string>Invalid track id</string>
+	<key>Неверный исполнитель</key>
+	<string>Invalid artist</string>
+	<key>Неверный плейлист</key>
+	<string>Invalid playlist</string>
+	<key>Неверный трек</key>
+	<string>Invalid track</string>
+	<key>Недавно добавленные</key>
+	<string>Recently added</string>
+	<key>Недавно прослушанное</key>
+	<string>Recently played</string>
+	<key>Некорректный адрес</key>
+	<string>Invalid URL</string>
+	<key>Нет данных</key>
+	<string>No data</string>
+	<key>Нет доступа к YouTube (visitorData)</key>
+	<string>YouTube unavailable (visitorData)</string>
+	<key>Нет подключения к сети.\nПроверьте интернет и попробуйте ещё раз.</key>
+	<string>No internet connection.\nCheck your connection and try again.</string>
+	<key>Ничего не найдено</key>
+	<string>Nothing found</string>
+	<key>Ничего не найдено\nПопробуйте изменить запрос или другой фильтр.</key>
+	<string>Nothing found\nTry another query or filter.</string>
+	<key>Новинки</key>
+	<string>New releases</string>
+	<key>Новый плейлист</key>
+	<string>New playlist</string>
+	<key>Новый плейлист…</key>
+	<string>New playlist…</string>
+	<key>Обновить</key>
+	<string>Refresh</string>
+	<key>Ок</key>
+	<string>OK</string>
+	<key>Оранжевый</key>
+	<string>Orange</string>
+	<key>Отключить</key>
+	<string>Disconnect</string>
+	<key>Отключить Last.fm?</key>
+	<string>Disconnect Last.fm?</string>
+	<key>Отмена</key>
+	<string>Cancel</string>
+	<key>Очередь</key>
+	<string>Queue</string>
+	<key>Очистить</key>
+	<string>Clear</string>
+	<key>Очистить весь кэш (%@)?</key>
+	<string>Clear the whole cache (%@)?</string>
+	<key>Очистить историю</key>
+	<string>Clear history</string>
+	<key>Очистить историю прослушивания?</key>
+	<string>Clear listening history?</string>
+	<key>Ошибка воспроизведения</key>
+	<string>Playback error</string>
+	<key>Ошибка загрузки (HTTP %ld)</key>
+	<string>Download error (HTTP %ld)</string>
+	<key>Ошибка загрузки.</key>
+	<string>Loading error.</string>
+	<key>Ошибка сервера (HTTP %ld)</key>
+	<string>Server error (HTTP %ld)</string>
+	<key>Ошибка сети</key>
+	<string>Network error</string>
+	<key>Переименовать плейлист</key>
+	<string>Rename playlist</string>
+	<key>Переименовать…</key>
+	<string>Rename…</string>
+	<key>Перемешать</key>
+	<string>Shuffle</string>
+	<key>Песни</key>
+	<string>Songs</string>
+	<key>Плейлист</key>
+	<string>Playlist</string>
+	<key>Плейлист переименован</key>
+	<string>Playlist renamed</string>
+	<key>Плейлист создан, но id не получен</key>
+	<string>Playlist created but no id returned</string>
+	<key>Плейлист • %@</key>
+	<string>Playlist • %@</string>
+	<key>Плейлист • %ld %@</key>
+	<string>Playlist • %ld %@</string>
+	<key>Плейлистов пока нет — создайте их в YouTube Music.</key>
+	<string>No playlists yet — create some in YouTube Music.</string>
+	<key>Плейлисты</key>
+	<string>Playlists</string>
+	<key>Плейлисты и «Мне нравится» доступны во вкладке «Медиатека».</key>
+	<string>Your playlists and Liked Music are in the Library tab.</string>
+	<key>По дням (2 недели)</key>
+	<string>By day (2 weeks)</string>
+	<key>По часам суток</key>
+	<string>By hour of day</string>
+	<key>Повторить</key>
+	<string>Retry</string>
+	<key>Подключён</key>
+	<string>Connected</string>
+	<key>Подсказки</key>
+	<string>Suggestions</string>
+	<key>Поиск</key>
+	<string>Search</string>
+	<key>Поиск в плейлисте</key>
+	<string>Search in playlist</string>
+	<key>Поиск…</key>
+	<string>Searching…</string>
+	<key>Пока пусто</key>
+	<string>Nothing here yet</string>
+	<key>Популярные треки</key>
+	<string>Top songs</string>
+	<key>Порядок плейлиста</key>
+	<string>Playlist order</string>
+	<key>Последнее использование</key>
+	<string>Last used</string>
+	<key>Поток без прямой аудиоссылки</key>
+	<string>Stream has no direct audio URL</string>
+	<key>Проверьте подключение к интернету.</key>
+	<string>Check your internet connection.</string>
+	<key>Проверяем аккаунт…</key>
+	<string>Checking account…</string>
+	<key>Пустой ответ сервера</key>
+	<string>Empty server response</string>
+	<key>Радио недоступно</key>
+	<string>Radio unavailable</string>
+	<key>Радио по треку</key>
+	<string>Track radio</string>
+	<key>Релакс</key>
+	<string>Relax</string>
+	<key>Розовый</key>
+	<string>Pink</string>
+	<key>Романтика</key>
+	<string>Romance</string>
+	<key>Сейчас играет</key>
+	<string>Now Playing</string>
+	<key>Сессия аккаунта истекла. Войдите заново.</key>
+	<string>Account session expired. Please sign in again.</string>
+	<key>Синий</key>
+	<string>Blue</string>
+	<key>Системный</key>
+	<string>System</string>
+	<key>Скробблинг</key>
+	<string>Scrobbling</string>
+	<key>Слушать</key>
+	<string>Play</string>
+	<key>Слушать снова</key>
+	<string>Listen again</string>
+	<key>Создан плейлист «%@»</key>
+	<string>Created playlist “%@”</string>
+	<key>Создать</key>
+	<string>Create</string>
+	<key>Создать новый плейлист…</key>
+	<string>Create a new playlist…</string>
+	<key>Создаём плейлист…</key>
+	<string>Creating playlist…</string>
+	<key>Сон</key>
+	<string>Sleep</string>
+	<key>Сортировать по возрастанию ↑</key>
+	<string>Sort ascending ↑</string>
+	<key>Сортировать по убыванию ↓</key>
+	<string>Sort descending ↓</string>
+	<key>Сохранить</key>
+	<string>Save</string>
+	<key>Статистика</key>
+	<string>Statistics</string>
+	<key>Статистика и счётчики останутся.</key>
+	<string>Stats and counters will be kept.</string>
+	<key>Статистика появится после первых прослушиваний.\nСлушай музыку — и всё посчитается.</key>
+	<string>Statistics will appear after your first listens.\nJust listen — everything is counted.</string>
+	<key>Таймер сна</key>
+	<string>Sleep timer</string>
+	<key>Таймер сна: осталось ~%ld мин</key>
+	<string>Sleep timer: ~%ld min left</string>
+	<key>Текст не найден</key>
+	<string>Lyrics not found</string>
+	<key>Токен ListenBrainz</key>
+	<string>ListenBrainz token</string>
+	<key>Топ исполнителей</key>
+	<string>Top artists</string>
+	<key>Топ треков</key>
+	<string>Top tracks</string>
+	<key>Трек %@</key>
+	<string>Track %@</string>
+	<key>Треки останутся в YouTube Music, удалится только плейлист.</key>
+	<string>Tracks stay in YouTube Music; only the playlist is deleted.</string>
+	<key>Тренировка</key>
+	<string>Workout</string>
+	<key>Тёмная тема</key>
+	<string>Dark theme</string>
+	<key>Убрано из «Мне нравится»</key>
+	<string>Removed from Liked Music</string>
+	<key>Убрано из плейлиста</key>
+	<string>Removed from playlist</string>
+	<key>Убрать</key>
+	<string>Remove</string>
+	<key>Убрать из «Мне нравится»</key>
+	<string>Remove from Liked Music</string>
+	<key>Убрать из плейлиста</key>
+	<string>Remove from playlist</string>
+	<key>Удалено из кэша</key>
+	<string>Removed from cache</string>
+	<key>Удалить</key>
+	<string>Delete</string>
+	<key>Удалить из кэша</key>
+	<string>Remove from cache</string>
+	<key>Удалить плейлист</key>
+	<string>Delete playlist</string>
+	<key>Удалить плейлист «%@»?</key>
+	<string>Delete playlist “%@”?</string>
+	<key>Фиолетовый</key>
+	<string>Purple</string>
+	<key>Хиты</key>
+	<string>All hits</string>
+	<key>Хорошее настроение</key>
+	<string>Feel good</string>
+	<key>Чарты</key>
+	<string>Charts</string>
+	<key>Чаще всего воспроизводимые</key>
+	<string>Most played</string>
+	<key>Через %ld мин</key>
+	<string>In %ld min</string>
+	<key>Чтобы видеть свои плейлисты и отметки «Нравится» из YouTube Music.</key>
+	<string>Sign in to see your playlists and liked songs from YouTube Music.</string>
+	<key>Язык интерфейса</key>
+	<string>App language</string>
+	<key>время в музыке</key>
+	<string>listening time</string>
+	<key>исполнитель</key>
+	<string>artist</string>
+	<key>ошибка</key>
+	<string>error</string>
+	<key>ошибка %@</key>
+	<string>error %@</string>
+	<key>песен</key>
+	<string>songs</string>
+	<key>песни</key>
+	<string>songs</string>
+	<key>песня</key>
+	<string>song</string>
+	<key>по возрастанию ↑</key>
+	<string>ascending ↑</string>
+	<key>по убыванию ↓</key>
+	<string>descending ↓</string>
+	<key>пока нет данных</key>
+	<string>no data yet</string>
+	<key>проверка аккаунта: %@</key>
+	<string>account check: %@</string>
+	<key>прослушиваний</key>
+	<string>plays</string>
+	<key>пусто</key>
+	<string>empty</string>
+	<key>трек</key>
+	<string>track</string>
+	<key>трека</key>
+	<string>tracks</string>
+	<key>треков</key>
+	<string>tracks</string>
+</dict>
+</plist>

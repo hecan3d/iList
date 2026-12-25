@@ -15,7 +15,7 @@
         _cover.contentMode = UIViewContentModeScaleAspectFill;
         _cover.clipsToBounds = YES;
         _cover.layer.cornerRadius = 6;
-        _cover.backgroundColor = [UIColor colorWithWhite:0.9 alpha:1];
+        _cover.backgroundColor = [ILTheme placeholderBackgroundColor];
         [self addSubview:_cover];
         UIView *badge = [[UIView alloc] initWithFrame:CGRectMake(116, 116, 28, 28)];
         badge.backgroundColor = [UIColor colorWithWhite:0 alpha:0.55];
@@ -27,7 +27,7 @@
         [_cover addSubview:badge];
         _titleLabel = [[UILabel alloc] initWithFrame:CGRectMake(0, 156, 150, 34)];
         _titleLabel.font = [ILTheme semiboldFont:14];
-        _titleLabel.textColor = [UIColor blackColor];
+        _titleLabel.textColor = [ILTheme textColor];
         _titleLabel.numberOfLines = 2;
         _titleLabel.lineBreakMode = NSLineBreakByTruncatingTail;
         [self addSubview:_titleLabel];
@@ -72,7 +72,7 @@
     self = [super initWithStyle:style reuseIdentifier:reuseIdentifier];
     if (self) {
         self.selectionStyle = UITableViewCellSelectionStyleNone;
-        self.backgroundColor = [UIColor whiteColor];
+        self.backgroundColor = [ILTheme cellBackground];
         _scroll = [[UIScrollView alloc] initWithFrame:self.contentView.bounds];
         _scroll.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
         _scroll.showsHorizontalScrollIndicator = NO;

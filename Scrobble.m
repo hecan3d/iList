@@ -1,6 +1,7 @@
 #import "Scrobble.h"
 #import "Log.h"
 #import <CommonCrypto/CommonDigest.h>
+#import "Localization.h"
 
 static NSString *const kLastFmKey = @"b78b45822bf96da886e41623cd85a280";
 static NSString *const kLastFmSecret = @"2194dc94997f0d60e65266c8fb832095";
@@ -95,7 +96,7 @@ static NSString *SMD5(NSString *s) {
         id json = data.length ? [NSJSONSerialization JSONObjectWithData:data options:0 error:NULL] : nil;
         NSError *outErr = err;
         if (!outErr && [json isKindOfClass:[NSDictionary class]] && json[@"error"]) {
-            NSString *msg = [NSString stringWithFormat:@"Last.fm: %@", json[@"message"] ?: [NSString stringWithFormat:@"ошибка %@", json[@"error"]]];
+            NSString *msg = [NSString stringWithFormat:@"Last.fm: %@", json[@"message"] ?: [NSString stringWithFormat:ILTR(@"ошибка %@"), json[@"error"]]];
             outErr = [NSError errorWithDomain:@"iList" code:[json[@"error"] integerValue] userInfo:@{NSLocalizedDescriptionKey: msg}];
         }
         dispatch_async(dispatch_get_main_queue(), ^{ if (completion) completion(json, outErr); });
@@ -105,7 +106,7 @@ static NSString *SMD5(NSString *s) {
 + (void)lastFmRequestTokenWithCompletion:(void (^)(NSString *token, NSError *error))completion {
     [self lastFmCallMethod:@"auth.getToken" params:@{} completion:^(id json, NSError *error) {
         if (error || ![json isKindOfClass:[NSDictionary class]]) {
-            if (completion) completion(nil, error ?: [NSError errorWithDomain:@"iList" code:1 userInfo:@{NSLocalizedDescriptionKey: @"Не удалось получить токен Last.fm"}]);
+            if (completion) completion(nil, error ?: [NSError errorWithDomain:@"iList" code:1 userInfo:@{NSLocalizedDescriptionKey: ILTR(@"Не удалось получить токен Last.fm")}]);
             return;
         }
         if (completion) completion(json[@"token"], nil);
@@ -120,10 +121,12 @@ static NSString *SMD5(NSString *s) {
     [self lastFmCallMethod:@"auth.getSession" params:@{@"token": token ?: @""} completion:^(id json, NSError *error) {
         NSDictionary *sess = [json isKindOfClass:[NSDictionary class]] ? json[@"session"] : nil;
         if (error || ![sess isKindOfClass:[NSDictionary class]] || ![sess[@"key"] isKindOfClass:[NSString class]]) {
-            if (completion) completion(nil, error ?: [NSError errorWithDomain:@"iList" code:401 userInfo:@{NSLocalizedDescriptionKey: @"Вход в Last.fm не подтверждён"}]);
+            if (completion) completion(nil, error ?: [NSError errorWithDomain:@"iList" code:401 userInfo:@{NSLocalizedDescriptionKey: ILTR(@"Вход в Last.fm не подтверждён")}]);
             return;
         }
-        if (completion) completion(sess[@"name"] ?: @"", nil);
+        NSString *name = sess[@"name"] ?: @"";
+        [self setLastFmSessionKey:sess[@"key"] username:name];
+        if (completion) completion(name, nil);
     }];
 }
 

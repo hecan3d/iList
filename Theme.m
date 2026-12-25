@@ -1,25 +1,124 @@
 #import "Theme.h"
+#import "Localization.h"
+
+NSString *const ILThemeChangedNotification = @"ILThemeChangedNotification";
 
 @implementation ILTheme
 
-+ (UIColor *)accentColor {
-    return [UIColor colorWithRed:0.976 green:0.176 blue:0.333 alpha:1.0]; // iOS 12 Music pink-red
++ (BOOL)darkMode {
+    return [[NSUserDefaults standardUserDefaults] boolForKey:@"il_dark"];
 }
 
-+ (UIColor *)background { return [UIColor whiteColor]; }
-+ (UIColor *)cellBackground { return [UIColor whiteColor]; }
-+ (UIColor *)textColor { return [UIColor blackColor]; }
++ (void)setDarkMode:(BOOL)dark {
+    [[NSUserDefaults standardUserDefaults] setBool:dark forKey:@"il_dark"];
+    [[NSUserDefaults standardUserDefaults] synchronize];
+    dispatch_async(dispatch_get_main_queue(), ^{
+        [[NSNotificationCenter defaultCenter] postNotificationName:ILThemeChangedNotification object:nil];
+    });
+}
+
++ (NSInteger)accentIndex {
+    NSInteger v = [[NSUserDefaults standardUserDefaults] integerForKey:@"il_accent"];
+    if (v < 0 || v > 5) v = 0;
+    return v;
+}
+
++ (void)setAccentIndex:(NSInteger)index {
+    if (index < 0 || index > 5) index = 0;
+    [[NSUserDefaults standardUserDefaults] setInteger:index forKey:@"il_accent"];
+    [[NSUserDefaults standardUserDefaults] synchronize];
+    dispatch_async(dispatch_get_main_queue(), ^{
+        [[NSNotificationCenter defaultCenter] postNotificationName:ILThemeChangedNotification object:nil];
+    });
+}
+
++ (NSArray<UIColor *> *)palette {
+    static NSArray<UIColor *> *p;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{
+        p = @[
+            [UIColor colorWithRed:0.976 green:0.176 blue:0.333 alpha:1.0], // pink-red (iOS 12 Music)
+            [UIColor colorWithRed:1.000 green:0.231 blue:0.188 alpha:1.0], // red
+            [UIColor colorWithRed:1.000 green:0.584 blue:0.000 alpha:1.0], // orange
+            [UIColor colorWithRed:0.204 green:0.780 blue:0.349 alpha:1.0], // green
+            [UIColor colorWithRed:0.000 green:0.478 blue:1.000 alpha:1.0], // blue
+            [UIColor colorWithRed:0.686 green:0.322 blue:0.871 alpha:1.0], // purple
+        ];
+    });
+    return p;
+}
+
++ (NSArray<NSString *> *)accentNames {
+    return @[ILTR(@"Розовый"), ILTR(@"Красный"), ILTR(@"Оранжевый"), ILTR(@"Зелёный"), ILTR(@"Синий"), ILTR(@"Фиолетовый")];
+}
+
++ (UIColor *)accentColor {
+    return [self palette][(NSUInteger)[self accentIndex]];
+}
+
++ (UIColor *)background {
+    return [self darkMode] ? [UIColor colorWithRed:0.043 green:0.043 blue:0.047 alpha:1.0] : [UIColor whiteColor];
+}
++ (UIColor *)cellBackground {
+    return [self darkMode] ? [UIColor colorWithRed:0.110 green:0.110 blue:0.118 alpha:1.0] : [UIColor whiteColor];
+}
++ (UIColor *)textColor {
+    return [self darkMode] ? [UIColor whiteColor] : [UIColor blackColor];
+}
 
 + (UIColor *)groupedBackground {
-    return [UIColor colorWithRed:0.937 green:0.937 blue:0.957 alpha:1.0];
+    return [self darkMode] ? [UIColor colorWithRed:0.043 green:0.043 blue:0.047 alpha:1.0]
+                          : [UIColor colorWithRed:0.937 green:0.937 blue:0.957 alpha:1.0];
 }
 
 + (UIColor *)secondaryText {
-    return [UIColor colorWithRed:0.557 green:0.557 blue:0.576 alpha:1.0];
+    return [self darkMode] ? [UIColor colorWithRed:0.60 green:0.60 blue:0.63 alpha:1.0]
+                          : [UIColor colorWithRed:0.557 green:0.557 blue:0.576 alpha:1.0];
 }
 
 + (UIColor *)separatorColor {
-    return [UIColor colorWithRed:0.78 green:0.78 blue:0.80 alpha:1.0];
+    return [self darkMode] ? [UIColor colorWithRed:0.22 green:0.22 blue:0.24 alpha:1.0]
+                          : [UIColor colorWithRed:0.78 green:0.78 blue:0.80 alpha:1.0];
+}
+
++ (UIColor *)chipBackgroundColor {
+    return [self darkMode] ? [UIColor colorWithRed:0.17 green:0.17 blue:0.18 alpha:1.0]
+                          : [UIColor colorWithRed:0.949 green:0.949 blue:0.969 alpha:1.0];
+}
+
++ (UIColor *)sliderTrackColor {
+    return [self darkMode] ? [UIColor colorWithRed:0.24 green:0.24 blue:0.26 alpha:1.0]
+                          : [UIColor colorWithRed:0.82 green:0.82 blue:0.84 alpha:1.0];
+}
+
++ (UIColor *)placeholderBackgroundColor {
+    return [self darkMode] ? [UIColor colorWithRed:0.17 green:0.17 blue:0.18 alpha:1.0]
+                          : [UIColor colorWithRed:0.90 green:0.90 blue:0.92 alpha:1.0];
+}
+
++ (void)applyAppearance {
+    BOOL dark = [self darkMode];
+    UIColor *barBg = [self cellBackground];
+    UINavigationBar *nav = [UINavigationBar appearance];
+    [nav setBarStyle:dark ? UIBarStyleBlack : UIBarStyleDefault];
+    [nav setBarTintColor:barBg];
+    [nav setTintColor:[self accentColor]];
+    [nav setTranslucent:NO];
+    [nav setShadowImage:[UIImage new]];
+    [nav setBackgroundImage:[UIImage new] forBarMetrics:UIBarMetricsDefault];
+    [nav setTitleTextAttributes:@{NSForegroundColorAttributeName: [self textColor], NSFontAttributeName: [self semiboldFont:17]}];
+    if (@available(iOS 11.0, *)) {
+        [nav setLargeTitleTextAttributes:@{NSForegroundColorAttributeName: [self textColor],
+                                           NSFontAttributeName: [UIFont systemFontOfSize:34 weight:UIFontWeightBold]}];
+    }
+    UITabBar *tab = [UITabBar appearance];
+    [tab setBarStyle:dark ? UIBarStyleBlack : UIBarStyleDefault];
+    [tab setTintColor:[self accentColor]];
+    if (@available(iOS 10.0, *)) {
+        [tab setUnselectedItemTintColor:[self secondaryText]];
+    }
+    [tab setTranslucent:YES];
+    [tab setBarTintColor:barBg];
 }
 
 + (UIFont *)titleFont { return [UIFont systemFontOfSize:17 weight:UIFontWeightSemibold]; }
@@ -35,12 +134,12 @@
 }
 
 + (NSString *)formatBytes:(unsigned long long)bytes {
-    if (bytes < 1024) return [NSString stringWithFormat:@"%llu Б", bytes];
+    if (bytes < 1024) return [NSString stringWithFormat:ILTR(@"%llu Б"), bytes];
     double kb = bytes / 1024.0;
-    if (kb < 1024) return [NSString stringWithFormat:@"%.0f КБ", kb];
+    if (kb < 1024) return [NSString stringWithFormat:ILTR(@"%.0f КБ"), kb];
     double mb = kb / 1024.0;
-    if (mb < 1024) return [NSString stringWithFormat:@"%.1f МБ", mb];
-    return [NSString stringWithFormat:@"%.2f ГБ", mb / 1024.0];
+    if (mb < 1024) return [NSString stringWithFormat:ILTR(@"%.1f МБ"), mb];
+    return [NSString stringWithFormat:ILTR(@"%.2f ГБ"), mb / 1024.0];
 }
 
 + (UIImage *)icon:(NSString *)name size:(CGFloat)size {

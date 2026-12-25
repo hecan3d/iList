@@ -4,6 +4,7 @@
 #import "Player.h"
 #import "Stats.h"
 #import "TrackMenu.h"
+#import "Localization.h"
 
 @interface HistoryViewController ()
 @property (nonatomic, strong) NSArray<ILTrack *> *tracks;
@@ -14,14 +15,14 @@
 
 - (void)viewDidLoad {
     [super viewDidLoad];
-    self.title = @"Недавно прослушанное";
+    self.title = ILTR(@"Недавно прослушанное");
     self.navigationItem.largeTitleDisplayMode = UINavigationItemLargeTitleDisplayModeNever;
     self.tableView.backgroundColor = [ILTheme background];
     self.tableView.separatorColor = [ILTheme separatorColor];
     self.tableView.separatorInset = UIEdgeInsetsMake(0, 76, 0, 0);
     self.tableView.rowHeight = 64;
     [self.tableView registerClass:[ILTrackCell class] forCellReuseIdentifier:@"TrackCell"];
-    self.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] initWithTitle:@"Очистить" style:UIBarButtonItemStylePlain target:self action:@selector(onClear)];
+    self.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] initWithTitle:ILTR(@"Очистить") style:UIBarButtonItemStylePlain target:self action:@selector(onClear)];
 
     UIView *bg = [[UIView alloc] initWithFrame:CGRectMake(0, 0, 320, 300)];
     self.emptyLabel = [[UILabel alloc] initWithFrame:CGRectMake(28, 100, 264, 80)];
@@ -29,7 +30,7 @@
     self.emptyLabel.textAlignment = NSTextAlignmentCenter;
     self.emptyLabel.font = [ILTheme regularFont:15];
     self.emptyLabel.textColor = [ILTheme secondaryText];
-    self.emptyLabel.text = @"Вы ещё ничего не слушали\nСыгранные треки появятся здесь.";
+    self.emptyLabel.text = ILTR(@"Вы ещё ничего не слушали\nСыгранные треки появятся здесь.");
     self.emptyLabel.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleLeftMargin | UIViewAutoresizingFlexibleRightMargin;
     [bg addSubview:self.emptyLabel];
     self.tableView.backgroundView = bg;
@@ -49,14 +50,14 @@
 
 - (void)onClear {
     if (self.tracks.count == 0) return;
-    UIAlertController *a = [UIAlertController alertControllerWithTitle:@"Очистить историю прослушивания?" message:@"Статистика и счётчики останутся." preferredStyle:UIAlertControllerStyleActionSheet];
+    UIAlertController *a = [UIAlertController alertControllerWithTitle:ILTR(@"Очистить историю прослушивания?") message:ILTR(@"Статистика и счётчики останутся.") preferredStyle:UIAlertControllerStyleActionSheet];
     __weak HistoryViewController *weak = self;
-    [a addAction:[UIAlertAction actionWithTitle:@"Очистить" style:UIAlertActionStyleDestructive handler:^(UIAlertAction *act) {
+    [a addAction:[UIAlertAction actionWithTitle:ILTR(@"Очистить") style:UIAlertActionStyleDestructive handler:^(UIAlertAction *act) {
         [[ILStats shared] clearHistory];
         [weak reloadData];
-        ILShowToast(weak.view, @"История очищена");
+        ILShowToast(weak.view, ILTR(@"История очищена"));
     }]];
-    [a addAction:[UIAlertAction actionWithTitle:@"Отмена" style:UIAlertActionStyleCancel handler:nil]];
+    [a addAction:[UIAlertAction actionWithTitle:ILTR(@"Отмена") style:UIAlertActionStyleCancel handler:nil]];
     [self presentViewController:a animated:YES completion:nil];
 }
 
