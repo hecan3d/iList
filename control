@@ -1,0 +1,10 @@
+Package: com.tim.ilist
+Name: iList
+Version: 0.1.0
+Architecture: iphoneos-arm
+Description: Lightweight YouTube Music client for iOS 12 (search, playback, account, playlists)
+Maintainer: Tim
+Author: Tim
+Section: Multimedia
+Depends: firmware (>= 12.0), mobilesubstrate
+Icon: file:///Applications/iList.app/Icon60x60@2x.png
