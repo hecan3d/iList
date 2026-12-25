@@ -1,5 +1,11 @@
 # iList
 
+<p align="center">
+  <img src="https://github.com/hecan3d/iList/screenshot_dark.PNG" width="280" alt="Dark Theme" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="https://github.com/hecan3d/iList/screenshot_light.PNG" width="280" alt="Light Theme" />
+</p>
+
 A lightweight native YouTube Music client for iOS 12 (built and tested on iPhone 6 Plus, iOS 12.5.8).
 Written from scratch in Objective-C with UIKit and AVFoundation — no Compose, no SwiftUI, no third-party dependencies.
 
